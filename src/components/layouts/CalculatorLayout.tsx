@@ -7,9 +7,18 @@ import { CalculatorActions } from '@/components/CalculatorActions'
 import { RichContentSections } from '@/components/RichContentSections'
 import { CalculatorCard } from '@/components/CalculatorCard'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
-import { getRelatedCalculators } from '@/data/calculators'
-import { getCategoryById } from '@/data/categories'
+import {
+  getRelatedCalculators,
+  getCalculatorsByCategory,
+  calculators,
+} from '@/data/calculators'
+import { getCategoryById, categories } from '@/data/categories'
 import { CATEGORY_LABELS } from '@/constants'
+import {
+  buildCalculatorSeoDescription,
+  buildCalculatorSeoTitle,
+  formatLastUpdated,
+} from '@/utils/seo'
 import type { CalculatorMeta, CalculatorContent, FAQItem, FormulaSection, WorkedExample } from '@/types'
 
 interface CalculatorLayoutProps {
@@ -46,6 +55,10 @@ function buildContentFromLegacy(
       'Compare scenarios instantly without spreadsheets',
       'Free, private, and works on any device',
     ],
+    limitations: [
+      'Estimates only — verify with official sources before major decisions',
+      'May not include all fees, taxes, or policy-specific rules',
+    ],
     commonMistakes: [
       'Entering monthly values when the field expects yearly (or vice versa)',
       'Using rounded interest rates instead of exact bank rates',
@@ -74,9 +87,16 @@ export function CalculatorLayout({
   const printRef = useRef<HTMLDivElement>(null)
   const category = getCategoryById(meta.category)
   const related = getRelatedCalculators(meta)
+  const popularInCategory = getCalculatorsByCategory(meta.category)
+    .filter((c) => c.popular && c.id !== meta.id)
+    .slice(0, 4)
   const richContent = content ?? buildContentFromLegacy(meta, faqs, formula, example)
+  const seoTitle = buildCalculatorSeoTitle(meta)
+  const seoDescription = buildCalculatorSeoDescription(meta)
+  const lastUpdatedLabel = formatLastUpdated(meta.addedAt)
 
   const breadcrumbs = [
+    { name: 'Home', path: '/' },
     { name: CATEGORY_LABELS[meta.category], path: `/${category?.slug ?? meta.category}` },
     { name: meta.name, path: `/${meta.slug}` },
   ]
@@ -84,16 +104,19 @@ export function CalculatorLayout({
   return (
     <>
       <SEOHead
-        title={meta.name}
-        description={meta.description}
+        title={seoTitle}
+        description={seoDescription}
         path={`/${meta.slug}`}
         keywords={meta.keywords}
         faqs={richContent.faqs}
-        calculatorName={meta.name}
-        breadcrumbs={[{ name: 'Home', path: '/' }, ...breadcrumbs]}
+        calculator={meta}
+        content={richContent}
+        lastUpdated={meta.addedAt}
+        breadcrumbs={breadcrumbs}
+        type="article"
       />
 
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" itemScope itemType="https://schema.org/WebPage">
         <Breadcrumb
           items={[
             { label: CATEGORY_LABELS[meta.category], path: `/${category?.slug}` },
@@ -106,8 +129,10 @@ export function CalculatorLayout({
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{meta.name}</h1>
-          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3" itemProp="name">
+            {meta.name}
+          </h1>
+          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed" itemProp="description">
             {meta.description}
           </p>
         </motion.header>
@@ -136,7 +161,7 @@ export function CalculatorLayout({
         </div>
 
         <div className="mt-12 space-y-6">
-          <RichContentSections content={richContent} />
+          <RichContentSections content={richContent} lastUpdated={lastUpdatedLabel} />
           <FeedbackWidget calculatorId={meta.id} calculatorName={meta.name} />
         </div>
 
@@ -153,13 +178,43 @@ export function CalculatorLayout({
           </section>
         )}
 
-        <div className="mt-8 text-center no-print">
-          <Link
-            to={`/${category?.slug}`}
-            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            View all {CATEGORY_LABELS[meta.category]} calculators →
-          </Link>
+        <nav className="mt-12 card p-6 no-print" aria-label="More calculators">
+          <h2 className="text-sm font-semibold text-slate-500 mb-4">Explore More</h2>
+          <ul className="grid sm:grid-cols-2 gap-2 text-sm">
+            <li>
+              <Link to="/" className="text-blue-600 dark:text-blue-400 hover:underline">
+                ← All Calcify Calculators
+              </Link>
+            </li>
+            <li>
+              <Link to={`/${category?.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                {CATEGORY_LABELS[meta.category]} category
+              </Link>
+            </li>
+            <li>
+              <Link to="/all-calculators" className="text-blue-600 dark:text-blue-400 hover:underline">
+                Browse all {calculators.length}+ tools
+              </Link>
+            </li>
+            {popularInCategory.slice(0, 2).map((c) => (
+              <li key={c.id}>
+                <Link to={`/${c.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm text-slate-500 no-print">
+          {categories
+            .filter((c) => c.id !== meta.category)
+            .slice(0, 4)
+            .map((c) => (
+              <Link key={c.id} to={`/${c.slug}`} className="hover:text-blue-600 dark:hover:text-blue-400">
+                {c.name}
+              </Link>
+            ))}
         </div>
       </article>
     </>

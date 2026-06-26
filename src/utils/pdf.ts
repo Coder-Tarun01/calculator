@@ -23,8 +23,16 @@ function getInputDisplayValue(input: HTMLInputElement | HTMLTextAreaElement | HT
     return input.selectedOptions[0]?.text ?? input.value
   }
 
+  if (input instanceof HTMLInputElement && input.type === 'checkbox') {
+    return input.checked ? 'Yes' : 'No'
+  }
+
+  if (input instanceof HTMLInputElement && input.type === 'radio') {
+    return input.checked ? input.value : ''
+  }
+
   const { type, value } = input
-  if (!value) return ''
+  if (!value && type !== 'number') return ''
 
   if (type === 'date') return formatDateDisplay(value)
   if (type === 'time') return value
@@ -36,48 +44,141 @@ function getInputDisplayValue(input: HTMLInputElement | HTMLTextAreaElement | HT
   return value
 }
 
-/** html2canvas cannot paint native date/time inputs — replace them with text in the clone. */
-function fixInputsForPdfCapture(originalRoot: HTMLElement, clonedDoc: Document) {
-  const clonedRoot = clonedDoc.querySelector('[data-pdf-export]')
-  if (!clonedRoot) return
+function createTextReplacement(
+  clonedDoc: Document,
+  displayValue: string,
+  original: HTMLElement,
+): HTMLDivElement {
+  const replacement = clonedDoc.createElement('div')
+  replacement.textContent = displayValue || '—'
+  replacement.setAttribute('data-pdf-input', 'true')
 
-  const originalInputs = originalRoot.querySelectorAll('input, textarea, select')
-  const clonedInputs = clonedRoot.querySelectorAll('input, textarea, select')
+  const computed = window.getComputedStyle(original)
+  const isCompact = parseFloat(computed.width) < 140
 
-  originalInputs.forEach((orig, index) => {
-    const original = orig as HTMLInputElement
-    const clone = clonedInputs[index] as HTMLElement | undefined
-    if (!clone) return
+  replacement.style.cssText = [
+    'box-sizing: border-box',
+    'line-height: 1.4',
+    'font-family: Inter, system-ui, sans-serif',
+    'border: 1px solid #e2e8f0',
+    'background: #ffffff',
+    'color: #0f172a',
+    '-webkit-text-fill-color: #0f172a',
+    'print-color-adjust: exact',
+    '-webkit-print-color-adjust: exact',
+    isCompact ? 'width: 7rem' : 'width: 100%',
+    isCompact ? 'padding: 6px 10px' : 'padding: 10px 14px',
+    isCompact ? 'font-size: 13px' : 'font-size: 14px',
+    isCompact ? 'text-align: right' : 'text-align: left',
+    'border-radius: 12px',
+  ].join(';')
 
-    const displayValue = getInputDisplayValue(original as HTMLInputElement)
-    const needsReplacement = ['date', 'time', 'datetime-local', 'color'].includes(original.type)
+  return replacement
+}
 
-    if (needsReplacement) {
-      const replacement = clonedDoc.createElement('div')
-      replacement.textContent = displayValue || '—'
-      replacement.setAttribute('data-pdf-input', 'true')
-      replacement.style.cssText = [
-        'width: 100%',
-        'padding: 10px 14px',
-        'border-radius: 12px',
-        'border: 1px solid #e2e8f0',
-        'background: #ffffff',
-        'color: #0f172a',
-        'font-size: 14px',
-        'font-family: Inter, system-ui, sans-serif',
-        'box-sizing: border-box',
-        'line-height: 1.4',
-      ].join(';')
+function createRangeReplacement(clonedDoc: Document, original: HTMLInputElement): HTMLDivElement {
+  const container = clonedDoc.createElement('div')
+  container.setAttribute('data-pdf-range', 'true')
+
+  const min = Number(original.min) || 0
+  const max = Number(original.max) || 100
+  const val = Number(original.value)
+  const pct = max > min ? Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100)) : 0
+
+  container.style.cssText = 'width: 100%; padding: 2px 0 4px;'
+
+  const track = clonedDoc.createElement('div')
+  track.style.cssText = 'height: 8px; background: #e2e8f0; border-radius: 9999px; overflow: hidden;'
+
+  const fill = clonedDoc.createElement('div')
+  fill.style.cssText = `height: 100%; width: ${pct}%; background: #2563eb; border-radius: 9999px;`
+
+  track.appendChild(fill)
+  container.appendChild(track)
+
+  return container
+}
+
+function replaceCloneInput(
+  clonedDoc: Document,
+  original: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement,
+  clone: HTMLElement,
+) {
+  if (original instanceof HTMLInputElement) {
+    if (original.type === 'hidden') return
+
+    if (original.type === 'range') {
+      const replacement = createRangeReplacement(clonedDoc, original)
       clone.parentNode?.replaceChild(replacement, clone)
       return
     }
 
-    if (orig instanceof HTMLInputElement || orig instanceof HTMLTextAreaElement) {
-      const inputClone = clone as HTMLInputElement | HTMLTextAreaElement
-      inputClone.value = displayValue
-      inputClone.setAttribute('value', displayValue)
+    if (original.type === 'radio' && !original.checked) {
+      clone.remove()
+      return
     }
-  })
+  }
+
+  const displayValue = getInputDisplayValue(original as HTMLInputElement)
+  const replacement = createTextReplacement(clonedDoc, displayValue, clone)
+  clone.parentNode?.replaceChild(replacement, clone)
+}
+
+/** html2canvas cannot paint native form controls — replace them with text in the clone. */
+function fixInputsForPdfCapture(originalRoot: HTMLElement, clonedDoc: Document) {
+  const clonedRoot = clonedDoc.querySelector('[data-pdf-export]')
+  if (!clonedRoot) return
+
+  const originalInputs = Array.from(
+    originalRoot.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      'input, textarea, select',
+    ),
+  )
+  const clonedInputs = Array.from(
+    clonedRoot.querySelectorAll<HTMLElement>('input, textarea, select'),
+  )
+
+  // Replace from end to start so live DOM indices stay aligned
+  for (let index = originalInputs.length - 1; index >= 0; index--) {
+    const original = originalInputs[index]
+    const clone = clonedInputs[index]
+    if (!original || !clone) continue
+    replaceCloneInput(clonedDoc, original, clone)
+  }
+}
+
+function injectPdfCaptureStyles(clonedDoc: Document) {
+  const style = clonedDoc.createElement('style')
+  style.textContent = `
+    [data-pdf-export] {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    [data-pdf-export] .card {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      background-image: none !important;
+    }
+    [data-pdf-export] h2,
+    [data-pdf-export] h3,
+    [data-pdf-export] label,
+    [data-pdf-export] p,
+    [data-pdf-export] span {
+      color: #334155 !important;
+    }
+    [data-pdf-export] .text-3xl,
+    [data-pdf-export] .text-4xl,
+    [data-pdf-export] .font-bold,
+    [data-pdf-export] .font-semibold {
+      color: #0f172a !important;
+    }
+    [data-pdf-export] button {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  `
+  clonedDoc.head.appendChild(style)
 }
 
 export async function exportTextPdf({ title, resultText, slug }: PdfExportOptions) {
@@ -150,6 +251,7 @@ export async function exportElementPdf({ title, resultText, slug, element }: Pdf
       useCORS: true,
       logging: false,
       onclone: (clonedDoc) => {
+        injectPdfCaptureStyles(clonedDoc)
         const cloned = clonedDoc.querySelector('[data-pdf-export]') as HTMLElement | null
         if (cloned) {
           cloned.style.background = '#ffffff'

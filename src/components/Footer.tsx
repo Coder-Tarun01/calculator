@@ -61,6 +61,7 @@ export function Footer() {
               {[
                 { label: 'About', path: '/about' },
                 { label: 'Contact', path: '/contact' },
+                { label: 'Sitemap', path: '/sitemap' },
                 { label: 'Privacy Policy', path: '/privacy' },
                 { label: 'Terms of Service', path: '/terms' },
               ].map((link) => (

@@ -1,0 +1,81 @@
+import { Link } from 'react-router-dom'
+import { Breadcrumb } from '@/components/Breadcrumb'
+import { SEOHead } from '@/components/SEOHead'
+import { calculators } from '@/data/calculators'
+import { categories } from '@/data/categories'
+import { STATIC_PAGE_SEO } from '@/data/seo-meta'
+
+export function HtmlSitemapPage() {
+  const byCategory = categories.map((cat) => ({
+    ...cat,
+    calcs: calculators.filter((c) => c.category === cat.id),
+  }))
+
+  return (
+    <>
+      <SEOHead
+        title={STATIC_PAGE_SEO.sitemap.title}
+        description={STATIC_PAGE_SEO.sitemap.description}
+        path="/sitemap"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Sitemap', path: '/sitemap' },
+        ]}
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <Breadcrumb items={[{ label: 'Sitemap' }]} />
+        <h1 className="text-3xl font-bold mb-2">HTML Sitemap</h1>
+        <p className="text-slate-500 mb-8 text-sm">
+          All {calculators.length} calculators and pages on Calcify. XML sitemap:{' '}
+          <a href="/sitemap.xml" className="text-blue-600 dark:text-blue-400 hover:underline">
+            sitemap.xml
+          </a>
+        </p>
+
+        <section className="mb-10">
+          <h2 className="text-lg font-semibold mb-3">Main Pages</h2>
+          <ul className="space-y-1 text-sm">
+            {[
+              { label: 'Home', path: '/' },
+              { label: 'All Calculators', path: '/all-calculators' },
+              { label: 'About', path: '/about' },
+              { label: 'Contact', path: '/contact' },
+              { label: 'Privacy Policy', path: '/privacy' },
+              { label: 'Terms of Service', path: '/terms' },
+            ].map((p) => (
+              <li key={p.path}>
+                <Link to={p.path} className="text-blue-600 dark:text-blue-400 hover:underline">
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {byCategory.map((cat) => (
+          <section key={cat.id} className="mb-10">
+            <h2 className="text-lg font-semibold mb-2">
+              <Link to={`/${cat.slug}`} className="hover:text-blue-600 dark:hover:text-blue-400">
+                {cat.name}
+              </Link>
+              <span className="text-slate-400 font-normal text-sm ml-2">({cat.calcs.length})</span>
+            </h2>
+            {cat.calcs.length > 0 ? (
+              <ul className="grid sm:grid-cols-2 gap-1 text-sm">
+                {cat.calcs.map((calc) => (
+                  <li key={calc.id}>
+                    <Link to={`/${calc.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                      {calc.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-slate-400">Coming soon</p>
+            )}
+          </section>
+        ))}
+      </div>
+    </>
+  )
+}

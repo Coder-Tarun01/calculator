@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "sitemap": "npx tsx scripts/generate-sitemap.ts",
+    "sitemap": "npx tsx --tsconfig tsconfig.app.json scripts/generate-sitemap.ts",
     "lint": "oxlint",
     "preview": "vite preview"
   },

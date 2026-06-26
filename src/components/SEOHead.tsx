@@ -1,82 +1,78 @@
 import { Helmet } from 'react-helmet-async'
-import { buildPageTitle, buildCanonicalUrl, buildBreadcrumbSchema } from '@/utils/seo'
+import {
+  buildPageTitle,
+  buildCanonicalUrl,
+  buildPageSchemas,
+  buildHrefLangLinks,
+  SEO_DEFAULTS,
+  type PageSEOInput,
+} from '@/utils/seo'
 import { SITE_NAME } from '@/constants'
-import type { FAQItem } from '@/types'
 
-interface SEOHeadProps {
-  title: string
-  description: string
-  path: string
-  keywords?: string[]
-  faqs?: FAQItem[]
-  calculatorName?: string
-  breadcrumbs?: { name: string; path: string }[]
-}
+export type SEOHeadProps = PageSEOInput
 
 export function SEOHead({
   title,
   description,
   path,
   keywords = [],
-  faqs,
-  calculatorName,
+  robots = 'index, follow',
+  type = 'website',
   breadcrumbs,
+  faqs,
+  calculator,
+  content,
+  lastUpdated,
+  includeOrganization,
+  includeSearchAction,
 }: SEOHeadProps) {
   const pageTitle = buildPageTitle(title)
   const canonical = buildCanonicalUrl(path)
-  const schemas: object[] = []
-
-  if (breadcrumbs?.length) {
-    schemas.push(buildBreadcrumbSchema(breadcrumbs))
-  }
-  if (faqs?.length) {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.question,
-        acceptedAnswer: { '@type': 'Answer', text: f.answer },
-      })),
-    })
-  }
-  if (calculatorName) {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: calculatorName,
-      description,
-      url: canonical,
-      applicationCategory: 'CalculatorApplication',
-      operatingSystem: 'Any',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    })
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: pageTitle,
-      description,
-      url: canonical,
-      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: buildCanonicalUrl('/') },
-    })
-  }
+  const schemas = buildPageSchemas({
+    title,
+    description,
+    path,
+    breadcrumbs,
+    faqs,
+    calculator,
+    content,
+    lastUpdated,
+    includeOrganization,
+    includeSearchAction,
+  })
+  const hrefLangs = buildHrefLangLinks(path)
 
   return (
     <Helmet>
+      <html lang={SEO_DEFAULTS.locale} />
       <title>{pageTitle}</title>
       <meta name="description" content={description} />
       {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+      <meta name="author" content={SEO_DEFAULTS.author} />
+      <meta name="robots" content={robots} />
+      <meta name="theme-color" content={SEO_DEFAULTS.themeColor} />
       <link rel="canonical" href={canonical} />
+
+      {hrefLangs.map((link) => (
+        <link key={link.hrefLang} rel={link.rel} hrefLang={link.hrefLang} href={link.href} />
+      ))}
+
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content={SEO_DEFAULTS.localeAlternate} />
+      <meta property="og:image" content={SEO_DEFAULTS.ogImage} />
+      <meta property="og:image:alt" content={`${SITE_NAME} — Free Online Calculators`} />
+
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={SEO_DEFAULTS.ogImage} />
+
       {schemas.map((schema, i) => (
-        <script key={i} type="application/ld+json">
+        <script key={`schema-${i}`} type="application/ld+json">
           {JSON.stringify(schema)}
         </script>
       ))}

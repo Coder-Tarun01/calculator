@@ -8,6 +8,7 @@ import { calculators } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { CATEGORY_LABELS } from '@/constants'
 import type { CalculatorCategory } from '@/types'
+import { STATIC_PAGE_SEO } from '@/data/seo-meta'
 
 export function AllCalculatorsPage() {
   const [filter, setFilter] = useState<CalculatorCategory | 'all'>('all')
@@ -17,9 +18,13 @@ export function AllCalculatorsPage() {
   return (
     <>
       <SEOHead
-        title="All Calculators"
-        description="Browse all free online calculators — finance, health, tax, business, math, and more."
+        title={STATIC_PAGE_SEO.allCalculators.title}
+        description={STATIC_PAGE_SEO.allCalculators.description}
         path="/all-calculators"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'All Calculators', path: '/all-calculators' },
+        ]}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Breadcrumb items={[{ label: 'All Calculators' }]} />

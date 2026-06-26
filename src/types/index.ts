@@ -30,8 +30,10 @@ export interface FormulaSection {
 
 export interface CalculatorContent {
   overview: string
+  howItWorks?: string
   usageSteps: string[]
   advantages: string[]
+  limitations?: string[]
   commonMistakes: string[]
   formula: FormulaSection
   examples: WorkedExample[]

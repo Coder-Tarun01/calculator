@@ -28,6 +28,12 @@ export function buildContent(
       'Using approximate rates instead of actual bank or policy rates',
       'Forgetting to account for fees, taxes, or deductions',
     ],
+    limitations: partial.limitations ?? [
+      'Results are estimates based on standard formulas, not official bank or government figures',
+      'May not reflect every fee, tax rule, or personal circumstance',
+      'Not a substitute for qualified financial, medical, or legal advice',
+    ],
+    howItWorks: partial.howItWorks,
     formula: partial.formula,
     examples,
     faqs: partial.faqs,
@@ -48,7 +54,7 @@ export function padFaqs(faqs: FAQItem[], name: string, extras: FAQItem[] = []): 
     if (combined.length >= 10) break
     if (!seen.has(d.question)) combined.push(d)
   }
-  return combined.slice(0, 12)
+  return combined.slice(0, 15)
 }
 
 export function toLegacyExample(content: CalculatorContent): WorkedExample {

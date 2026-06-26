@@ -1,8 +1,8 @@
 import { writeFileSync } from 'fs'
-import { SITE_URL } from './src/constants/index.ts'
+import { SITE_URL } from '../src/constants/index.ts'
 
 // Run with: npx tsx scripts/generate-sitemap.ts
-const staticPages = ['', 'all-calculators', 'about', 'contact', 'privacy', 'terms']
+const staticPages = ['', 'all-calculators', 'sitemap', 'about', 'contact', 'privacy', 'terms']
 const categories = ['finance', 'health', 'business', 'tax', 'math', 'education', 'time', 'developer']
 
 async function main() {

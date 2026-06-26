@@ -5,11 +5,12 @@ import { SearchBar } from '@/components/SearchBar'
 import { CalculatorCard } from '@/components/CalculatorCard'
 import { CategoryCard } from '@/components/CalculatorCard'
 import { SEOHead } from '@/components/SEOHead'
+import { FAQSection } from '@/components/RichContentSections'
 import { calculators, getCalculatorById, getRecentlyAdded, getTrending } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { CATEGORY_COLORS } from '@/constants'
 import { useRecent, useUsage } from '@/contexts/AppContext'
-import { SITE_NAME, SITE_TAGLINE } from '@/constants'
+import { HOME_FAQS, STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { HistoryEmptyState } from '@/components/EmptyState'
 
@@ -19,25 +20,6 @@ const features = [
   { icon: Smartphone, title: 'Mobile First', desc: 'Designed for every screen size with large touch targets.' },
   { icon: Shield, title: 'Private & Free', desc: 'No login required. Your data stays on your device. Zero ads.' },
   { icon: Search, title: 'Smart Search', desc: 'Find any calculator instantly with our global search.' },
-]
-
-const faqs = [
-  {
-    q: 'Are these calculators free?',
-    a: 'Yes, all calculators on Calcify are completely free with no hidden charges or ads.',
-  },
-  {
-    q: 'Do I need to create an account?',
-    a: 'No account is needed. Your favorites and history are stored locally on your device.',
-  },
-  {
-    q: 'How accurate are the calculations?',
-    a: 'Our calculators use industry-standard formulas. Results are estimates and may vary from actual bank or tax figures.',
-  },
-  {
-    q: 'Can I use these on mobile?',
-    a: 'Absolutely. Calcify is designed mobile-first and works beautifully on phones, tablets, and desktops.',
-  },
 ]
 
 export function HomePage() {
@@ -53,7 +35,15 @@ export function HomePage() {
 
   return (
     <>
-      <SEOHead title={SITE_NAME} description={SITE_TAGLINE} path="/" />
+      <SEOHead
+        title={STATIC_PAGE_SEO.home.title}
+        description={STATIC_PAGE_SEO.home.description}
+        path="/"
+        keywords={[...STATIC_PAGE_SEO.home.keywords]}
+        faqs={[...HOME_FAQS]}
+        includeOrganization
+        includeSearchAction
+      />
 
       {/* Hero */}
       <section className="relative">
@@ -205,14 +195,8 @@ export function HomePage() {
       {/* FAQ */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <HistoryPanel />
-        <h2 className="text-2xl font-bold text-center mb-8 mt-12">Frequently Asked Questions</h2>
-        <div className="space-y-4">
-          {faqs.map((faq) => (
-            <div key={faq.q} className="card p-5">
-              <h3 className="font-semibold mb-2">{faq.q}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">{faq.a}</p>
-            </div>
-          ))}
+        <div className="mt-12">
+          <FAQSection faqs={[...HOME_FAQS]} />
         </div>
       </section>
     </>

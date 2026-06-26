@@ -1,14 +1,17 @@
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
 import { SITE_NAME } from '@/constants'
+import { STATIC_PAGE_SEO } from '@/data/seo-meta'
+import { Link } from 'react-router-dom'
 
 export function AboutPage() {
   return (
     <>
       <SEOHead
-        title="About"
-        description={`Learn about ${SITE_NAME} — the premium free calculator platform built for speed, accuracy, and beautiful design.`}
+        title={STATIC_PAGE_SEO.about.title}
+        description={STATIC_PAGE_SEO.about.description}
         path="/about"
+        breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Breadcrumb items={[{ label: 'About' }]} />
@@ -40,7 +43,12 @@ export function AboutPage() {
 export function ContactPage() {
   return (
     <>
-      <SEOHead title="Contact" description="Get in touch with the Calcify team." path="/contact" />
+      <SEOHead
+        title={STATIC_PAGE_SEO.contact.title}
+        description={STATIC_PAGE_SEO.contact.description}
+        path="/contact"
+        breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Breadcrumb items={[{ label: 'Contact' }]} />
         <h1 className="text-3xl font-bold mb-6">Contact Us</h1>
@@ -61,7 +69,13 @@ export function ContactPage() {
 export function PrivacyPage() {
   return (
     <>
-      <SEOHead title="Privacy Policy" description="Calcify privacy policy — how we handle your data." path="/privacy" />
+      <SEOHead
+        title={STATIC_PAGE_SEO.privacy.title}
+        description={STATIC_PAGE_SEO.privacy.description}
+        path="/privacy"
+        robots="index, follow"
+        breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy' }]}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Breadcrumb items={[{ label: 'Privacy Policy' }]} />
         <h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>
@@ -90,7 +104,12 @@ export function PrivacyPage() {
 export function TermsPage() {
   return (
     <>
-      <SEOHead title="Terms of Service" description="Calcify terms of service." path="/terms" />
+      <SEOHead
+        title={STATIC_PAGE_SEO.terms.title}
+        description={STATIC_PAGE_SEO.terms.description}
+        path="/terms"
+        breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms' }]}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Breadcrumb items={[{ label: 'Terms of Service' }]} />
         <h1 className="text-3xl font-bold mb-6">Terms of Service</h1>
@@ -119,14 +138,24 @@ export function TermsPage() {
 export function NotFoundPage() {
   return (
     <>
-      <SEOHead title="Page Not Found" description="The page you're looking for doesn't exist." path="/404" />
+      <SEOHead
+        title={STATIC_PAGE_SEO.notFound.title}
+        description={STATIC_PAGE_SEO.notFound.description}
+        path="/404"
+        robots={STATIC_PAGE_SEO.notFound.robots}
+      />
       <div className="max-w-lg mx-auto px-4 py-24 text-center">
         <h1 className="text-6xl font-bold text-slate-200 dark:text-slate-800 mb-4">404</h1>
         <p className="text-xl font-semibold mb-2">Page not found</p>
-        <p className="text-slate-500 mb-8">The calculator or page you're looking for doesn't exist.</p>
-        <a href="/" className="inline-flex px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors">
-          Back to Home
-        </a>
+        <p className="text-slate-500 mb-8">The calculator or page you&apos;re looking for doesn&apos;t exist.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/" className="inline-flex px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors">
+            Back to Home
+          </Link>
+          <Link to="/all-calculators" className="inline-flex px-6 py-3 border border-slate-200 dark:border-slate-700 rounded-xl font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+            Browse Calculators
+          </Link>
+        </div>
       </div>
     </>
   )

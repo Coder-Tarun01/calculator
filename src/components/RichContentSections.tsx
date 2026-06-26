@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, BookOpen, ListOrdered, TrendingUp, AlertTriangle } from 'lucide-react'
+import { ChevronDown, BookOpen, ListOrdered, TrendingUp, AlertTriangle, Info, Scale } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { CalculatorContent, FAQItem, FormulaSection, WorkedExample } from '@/types'
 
@@ -23,7 +23,7 @@ export function UsageGuideSection({ steps }: { steps: string[] }) {
       <div className="flex items-center gap-2 mb-4">
         <ListOrdered className="w-5 h-5 text-blue-600 dark:text-blue-400" aria-hidden />
         <h2 id="usage-heading" className="text-lg font-semibold">
-          How to Use
+          Step-by-Step Guide
         </h2>
       </div>
       <ol className="space-y-3">
@@ -214,16 +214,67 @@ export function ExamplesSection({ examples }: { examples: WorkedExample[] }) {
   )
 }
 
-export function RichContentSections({ content }: { content: CalculatorContent }) {
+export function HowItWorksSection({ text }: { text: string }) {
+  return (
+    <section className="card p-6" aria-labelledby="how-heading">
+      <div className="flex items-center gap-2 mb-4">
+        <Info className="w-5 h-5 text-blue-600 dark:text-blue-400" aria-hidden />
+        <h2 id="how-heading" className="text-lg font-semibold">
+          How It Works
+        </h2>
+      </div>
+      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{text}</p>
+    </section>
+  )
+}
+
+export function LimitationsSection({ items }: { items: string[] }) {
+  if (!items.length) return null
+  return (
+    <section className="card p-6" aria-labelledby="limitations-heading">
+      <div className="flex items-center gap-2 mb-4">
+        <Scale className="w-5 h-5 text-slate-500" aria-hidden />
+        <h2 id="limitations-heading" className="text-lg font-semibold">
+          Limitations
+        </h2>
+      </div>
+      <ul className="space-y-2">
+        {items.map((item, i) => (
+          <li key={i} className="flex gap-2 text-sm text-slate-600 dark:text-slate-400">
+            <span className="text-slate-400 mt-0.5">•</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function LastUpdatedSection({ date }: { date: string }) {
+  return (
+    <p className="text-xs text-slate-400 text-center no-print" aria-label={`Last updated ${date}`}>
+      Last updated: <time dateTime={date}>{date}</time>
+    </p>
+  )
+}
+
+export function RichContentSections({ content, lastUpdated }: { content: CalculatorContent; lastUpdated?: string }) {
+  const howItWorks =
+    content.howItWorks ??
+    'Enter your values in the calculator form. Results are computed instantly using standard formulas — no button to press. Adjust inputs anytime to compare scenarios.'
+
   return (
     <>
       <OverviewSection overview={content.overview} />
+      <HowItWorksSection text={howItWorks} />
       <UsageGuideSection steps={content.usageSteps} />
       <ExamplesSection examples={content.examples} />
       <FormulaSection formula={content.formula} />
       <AdvantagesSection items={content.advantages} />
+      <LimitationsSection items={content.limitations ?? []} />
       <CommonMistakesSection items={content.commonMistakes} />
       <FAQSection faqs={content.faqs} />
+      {lastUpdated && <LastUpdatedSection date={lastUpdated} />}
     </>
   )
 }

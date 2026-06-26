@@ -17,6 +17,8 @@ import { CategoryPage } from '@/pages/CategoryPage'
 import { AllCalculatorsPage } from '@/pages/AllCalculatorsPage'
 import { CalculatorPage } from '@/pages/CalculatorPage'
 import { AboutPage, ContactPage, PrivacyPage, TermsPage, NotFoundPage } from '@/pages/StaticPages'
+import { HtmlSitemapPage } from '@/pages/HtmlSitemapPage'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { calculatorRegistry } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { CalculatorPageSkeleton } from '@/components/Skeleton'
@@ -42,26 +44,29 @@ export function App() {
                   <FeedbackProvider>
                     <ToastProvider>
                       <BrowserRouter>
-                        <AnalyticsTracker />
-                        <Suspense fallback={<CalculatorPageSkeleton />}>
-                          <Routes>
-                            <Route element={<MainLayout />}>
-                              <Route index element={<HomePage />} />
-                              <Route path="all-calculators" element={<AllCalculatorsPage />} />
-                              <Route path="about" element={<AboutPage />} />
-                              <Route path="contact" element={<ContactPage />} />
-                              <Route path="privacy" element={<PrivacyPage />} />
-                              <Route path="terms" element={<TermsPage />} />
-                              {categories.map((cat) => (
-                                <Route key={cat.slug} path={cat.slug} element={<CategoryPage />} />
-                              ))}
-                              {calculatorRegistry.map((calc) => (
-                                <Route key={calc.slug} path={calc.slug} element={<CalculatorPage />} />
-                              ))}
-                              <Route path="*" element={<NotFoundPage />} />
-                            </Route>
-                          </Routes>
-                        </Suspense>
+                        <ErrorBoundary>
+                          <AnalyticsTracker />
+                          <Suspense fallback={<CalculatorPageSkeleton />}>
+                            <Routes>
+                              <Route element={<MainLayout />}>
+                                <Route index element={<HomePage />} />
+                                <Route path="all-calculators" element={<AllCalculatorsPage />} />
+                                <Route path="sitemap" element={<HtmlSitemapPage />} />
+                                <Route path="about" element={<AboutPage />} />
+                                <Route path="contact" element={<ContactPage />} />
+                                <Route path="privacy" element={<PrivacyPage />} />
+                                <Route path="terms" element={<TermsPage />} />
+                                {categories.map((cat) => (
+                                  <Route key={cat.slug} path={cat.slug} element={<CategoryPage />} />
+                                ))}
+                                {calculatorRegistry.map((calc) => (
+                                  <Route key={calc.slug} path={calc.slug} element={<CalculatorPage />} />
+                                ))}
+                                <Route path="*" element={<NotFoundPage />} />
+                              </Route>
+                            </Routes>
+                          </Suspense>
+                        </ErrorBoundary>
                       </BrowserRouter>
                     </ToastProvider>
                   </FeedbackProvider>
