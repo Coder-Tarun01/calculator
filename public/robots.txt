@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # HTML sitemap: /sitemap
-Sitemap: https://calcify.vercel.app/sitemap.xml
+Sitemap: https://calchub.vercel.app/sitemap.xml

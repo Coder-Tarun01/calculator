@@ -30,11 +30,13 @@ npm run preview
 
 ## Deploy to Vercel
 
+1. Rename your Vercel project to **`calchub`** (Settings → General → Project Name)  
+   → Live URL: **https://calchub.vercel.app**
+2. Connect this GitHub repo or run:
+
 ```bash
 npx vercel
 ```
-
-Or connect your GitHub repository to [Vercel](https://vercel.com) for automatic deployments.
 
 ## Adding a New Calculator
 

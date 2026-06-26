@@ -1,7 +1,7 @@
 import type { CalculatorCategory } from '@/types'
 
 export const SITE_NAME = 'Calcify'
-export const SITE_URL = 'https://calcify.vercel.app'
+export const SITE_URL = 'https://calchub.vercel.app'
 export const SITE_TAGLINE = 'Calculate Anything. Fast. Accurate. Free.'
 export const SITE_DESCRIPTION =
   'Premium online calculator platform with 50+ free finance, health, tax, math, and business tools. Instant results, beautiful charts, and zero ads.'
