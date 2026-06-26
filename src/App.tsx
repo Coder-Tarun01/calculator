@@ -1,0 +1,76 @@
+import { Suspense, useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { HelmetProvider } from 'react-helmet-async'
+import { ThemeProvider } from '@/contexts/ThemeContext'
+import {
+  FavoritesProvider,
+  HistoryProvider,
+  RecentProvider,
+  ToastProvider,
+  UsageProvider,
+  SearchHistoryProvider,
+  FeedbackProvider,
+} from '@/contexts/AppContext'
+import { MainLayout } from '@/components/layouts/MainLayout'
+import { HomePage } from '@/pages/HomePage'
+import { CategoryPage } from '@/pages/CategoryPage'
+import { AllCalculatorsPage } from '@/pages/AllCalculatorsPage'
+import { CalculatorPage } from '@/pages/CalculatorPage'
+import { AboutPage, ContactPage, PrivacyPage, TermsPage, NotFoundPage } from '@/pages/StaticPages'
+import { calculatorRegistry } from '@/data/calculators'
+import { categories } from '@/data/categories'
+import { CalculatorPageSkeleton } from '@/components/Skeleton'
+import { analytics } from '@/services/analytics'
+
+function AnalyticsTracker() {
+  const location = useLocation()
+  useEffect(() => {
+    analytics.page(location.pathname, document.title)
+  }, [location.pathname])
+  return null
+}
+
+export function App() {
+  return (
+    <HelmetProvider>
+      <ThemeProvider>
+        <FavoritesProvider>
+          <HistoryProvider>
+            <RecentProvider>
+              <UsageProvider>
+                <SearchHistoryProvider>
+                  <FeedbackProvider>
+                    <ToastProvider>
+                      <BrowserRouter>
+                        <AnalyticsTracker />
+                        <Suspense fallback={<CalculatorPageSkeleton />}>
+                          <Routes>
+                            <Route element={<MainLayout />}>
+                              <Route index element={<HomePage />} />
+                              <Route path="all-calculators" element={<AllCalculatorsPage />} />
+                              <Route path="about" element={<AboutPage />} />
+                              <Route path="contact" element={<ContactPage />} />
+                              <Route path="privacy" element={<PrivacyPage />} />
+                              <Route path="terms" element={<TermsPage />} />
+                              {categories.map((cat) => (
+                                <Route key={cat.slug} path={cat.slug} element={<CategoryPage />} />
+                              ))}
+                              {calculatorRegistry.map((calc) => (
+                                <Route key={calc.slug} path={calc.slug} element={<CalculatorPage />} />
+                              ))}
+                              <Route path="*" element={<NotFoundPage />} />
+                            </Route>
+                          </Routes>
+                        </Suspense>
+                      </BrowserRouter>
+                    </ToastProvider>
+                  </FeedbackProvider>
+                </SearchHistoryProvider>
+              </UsageProvider>
+            </RecentProvider>
+          </HistoryProvider>
+        </FavoritesProvider>
+      </ThemeProvider>
+    </HelmetProvider>
+  )
+}
