@@ -1,19 +1,19 @@
 import type { CalculatorCategory } from '@/types'
 
-export const SITE_NAME = 'Calcify'
+export const SITE_NAME = 'Calchub'
 export const SITE_URL = 'https://calchub.vercel.app'
 export const SITE_TAGLINE = 'Calculate Anything. Fast. Accurate. Free.'
 export const SITE_DESCRIPTION =
-  'Premium online calculator platform with 50+ free finance, health, tax, math, and business tools. Instant results, beautiful charts, and zero ads.'
+  'Calchub — premium online calculator hub with 50+ free finance, health, tax, math, and business tools. Instant results, beautiful charts, and zero ads.'
 
 export const STORAGE_KEYS = {
-  theme: 'calcify-theme',
-  favorites: 'calcify-favorites',
-  history: 'calcify-history',
-  recent: 'calcify-recent',
-  usage: 'calcify-usage',
-  searchHistory: 'calcify-search-history',
-  feedback: 'calcify-feedback',
+  theme: 'calchub-theme',
+  favorites: 'calchub-favorites',
+  history: 'calchub-history',
+  recent: 'calchub-recent',
+  usage: 'calchub-usage',
+  searchHistory: 'calchub-search-history',
+  feedback: 'calchub-feedback',
 } as const
 
 export const CATEGORY_LABELS: Record<CalculatorCategory, string> = {

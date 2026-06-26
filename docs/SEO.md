@@ -1,6 +1,6 @@
-# Calcify SEO Architecture
+# Calchub SEO Architecture
 
-This document describes how SEO is implemented across Calcify. All metadata and structured data flow through a small set of reusable utilities — avoid duplicating title/description logic in page components.
+This document describes how SEO is implemented across Calchub. All metadata and structured data flow through a small set of reusable utilities — avoid duplicating title/description logic in page components.
 
 ## Core modules
 

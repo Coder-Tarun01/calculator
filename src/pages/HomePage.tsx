@@ -8,7 +8,7 @@ import { SEOHead } from '@/components/SEOHead'
 import { FAQSection } from '@/components/RichContentSections'
 import { calculators, getCalculatorById, getRecentlyAdded, getTrending } from '@/data/calculators'
 import { categories } from '@/data/categories'
-import { CATEGORY_COLORS } from '@/constants'
+import { CATEGORY_COLORS, SITE_NAME } from '@/constants'
 import { useRecent, useUsage } from '@/contexts/AppContext'
 import { HOME_FAQS, STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { HistoryPanel } from '@/components/HistoryPanel'
@@ -170,7 +170,7 @@ export function HomePage() {
       {/* Why Choose */}
       <section className="bg-slate-50 dark:bg-slate-900/50 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-center mb-12">Why Choose Calcify</h2>
+          <h2 className="text-2xl font-bold text-center mb-12">Why Choose {SITE_NAME}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f, i) => (
               <motion.div

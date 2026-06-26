@@ -13,7 +13,7 @@ import {
   calculators,
 } from '@/data/calculators'
 import { getCategoryById, categories } from '@/data/categories'
-import { CATEGORY_LABELS } from '@/constants'
+import { CATEGORY_LABELS, SITE_NAME } from '@/constants'
 import {
   buildCalculatorSeoDescription,
   buildCalculatorSeoTitle,
@@ -43,7 +43,7 @@ function buildContentFromLegacy(
   example: WorkedExample,
 ): CalculatorContent {
   return {
-    overview: `${meta.name} is a free, instant calculator on Calcify. ${meta.description}`,
+    overview: `${meta.name} is a free, instant calculator on ${SITE_NAME}. ${meta.description}`,
     usageSteps: [
       `Open ${meta.name} and review the input fields`,
       'Enter your values — results update automatically',
@@ -183,7 +183,7 @@ export function CalculatorLayout({
           <ul className="grid sm:grid-cols-2 gap-2 text-sm">
             <li>
               <Link to="/" className="text-blue-600 dark:text-blue-400 hover:underline">
-                ← All Calcify Calculators
+                ← All {SITE_NAME} Calculators
               </Link>
             </li>
             <li>

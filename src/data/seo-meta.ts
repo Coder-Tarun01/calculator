@@ -15,7 +15,7 @@ export const CATEGORY_SEO: Record<CalculatorCategory, CategorySEO> = {
     description:
       'Free finance calculators for EMI, SIP, loans, FD, compound interest, retirement, and investments. Instant, accurate results with charts.',
     introduction:
-      'Plan your financial future with Calcify\'s finance calculators. From home loan EMI to SIP returns and fixed deposits, get instant estimates using standard formulas trusted by banks and advisors.',
+      'Plan your financial future with Calchub\'s finance calculators. From home loan EMI to SIP returns and fixed deposits, get instant estimates using standard formulas trusted by banks and advisors.',
     audience:
       'Home buyers, investors, salaried professionals, business owners, and anyone comparing loans or planning savings.',
     faqs: [
@@ -94,9 +94,9 @@ export const CATEGORY_SEO: Record<CalculatorCategory, CategorySEO> = {
   developer: {
     title: 'Developer Tools',
     description:
-      'Developer utility calculators and converters. More tools coming soon to Calcify.',
+      'Developer utility calculators and converters. More tools coming soon to Calchub.',
     introduction:
-      'Calcify is expanding into developer utilities. Check back for encoding, conversion, and formatting tools.',
+      'Calchub is expanding into developer utilities. Check back for encoding, conversion, and formatting tools.',
     audience: 'Software developers and technical professionals.',
     faqs: [
       { question: 'When will developer tools launch?', answer: 'We are adding new calculators regularly. Follow our updates or suggest tools via Contact.' },
@@ -106,58 +106,58 @@ export const CATEGORY_SEO: Record<CalculatorCategory, CategorySEO> = {
 
 export const STATIC_PAGE_SEO = {
   home: {
-    title: 'Calcify',
+    title: 'Calchub',
     description:
-      '50+ free online calculators for finance, health, tax, math, and business. Instant EMI, SIP, GST, BMI results with charts. No ads, no signup.',
+      'Calchub — 50+ free online calculators for finance, health, tax, math, and business. Instant EMI, SIP, GST, BMI results with charts. No ads, no signup.',
     keywords: ['online calculator', 'free calculator', 'emi calculator', 'finance calculator', 'gst calculator'],
   },
   allCalculators: {
     title: 'All Calculators',
     description:
-      'Browse all 50+ free Calcify calculators — finance, health, business, tax, math, education, and time tools with instant results.',
+      'Browse all 50+ free Calchub calculators — finance, health, business, tax, math, education, and time tools with instant results.',
   },
   sitemap: {
     title: 'Sitemap',
-    description: 'HTML sitemap of all Calcify pages, calculator categories, and tools for easy navigation.',
+    description: 'HTML sitemap of all Calchub pages, calculator categories, and tools for easy navigation.',
     robots: 'index, follow' as const,
   },
   about: {
-    title: 'About Calcify',
+    title: 'About Calchub',
     description:
-      'Calcify is a free calculator platform with 50+ tools for finance, health, tax, and more. Fast, accurate, private, and ad-free.',
+      'Calchub is a free calculator platform with 50+ tools for finance, health, tax, and more. Fast, accurate, private, and ad-free.',
   },
   contact: {
     title: 'Contact',
-    description: 'Contact the Calcify team for feedback, bug reports, or calculator suggestions.',
+    description: 'Contact the Calchub team for feedback, bug reports, or calculator suggestions.',
   },
   privacy: {
     title: 'Privacy Policy',
-    description: 'How Calcify handles your data. Local storage only, no accounts, privacy-first design.',
+    description: 'How Calchub handles your data. Local storage only, no accounts, privacy-first design.',
   },
   terms: {
     title: 'Terms of Service',
-    description: 'Terms of use for Calcify calculators. Informational estimates only — not professional advice.',
+    description: 'Terms of use for Calchub calculators. Informational estimates only — not professional advice.',
   },
   notFound: {
     title: 'Page Not Found',
-    description: 'The page you requested does not exist. Browse Calcify calculators or return home.',
+    description: 'The page you requested does not exist. Browse Calchub calculators or return home.',
     robots: 'noindex, follow' as const,
   },
   serverError: {
     title: 'Something Went Wrong',
-    description: 'An unexpected error occurred. Please try again or return to Calcify home.',
+    description: 'An unexpected error occurred. Please try again or return to Calchub home.',
     robots: 'noindex, follow' as const,
   },
 } as const
 
 export const HOME_FAQS = [
-  { question: 'Are Calcify calculators free?', answer: 'Yes. Every calculator is free with no hidden charges, subscriptions, or ads.' },
+  { question: 'Are Calchub calculators free?', answer: 'Yes. Every calculator is free with no hidden charges, subscriptions, or ads.' },
   { question: 'Do I need to create an account?', answer: 'No account is required. Favorites and history are stored locally in your browser.' },
   { question: 'How accurate are the calculations?', answer: 'We use industry-standard formulas. Results are reliable estimates — verify final figures with your bank, employer, or advisor when needed.' },
-  { question: 'Can I use Calcify on mobile?', answer: 'Yes. Calcify is mobile-first and works on phones, tablets, and desktops.' },
+  { question: 'Can I use Calchub on mobile?', answer: 'Yes. Calchub is mobile-first and works on phones, tablets, and desktops.' },
   { question: 'Is my data private?', answer: 'Your inputs stay on your device. We do not require login and do not sell personal data.' },
   { question: 'Can I share calculator results?', answer: 'Yes. Use Copy, Share, or PDF export on supported calculators to save or send your results.' },
-  { question: 'How many calculators does Calcify offer?', answer: 'Calcify offers 50+ calculators across finance, health, business, tax, math, education, and time categories.' },
+  { question: 'How many calculators does Calchub offer?', answer: 'Calchub offers 50+ calculators across finance, health, business, tax, math, education, and time categories.' },
   { question: 'How do I find a specific calculator?', answer: 'Use the search bar on the homepage or browse by category. You can also view the full list on the All Calculators page.' },
 ] as const
 

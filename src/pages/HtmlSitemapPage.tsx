@@ -4,6 +4,7 @@ import { SEOHead } from '@/components/SEOHead'
 import { calculators } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
+import { SITE_NAME } from '@/constants'
 
 export function HtmlSitemapPage() {
   const byCategory = categories.map((cat) => ({
@@ -26,7 +27,7 @@ export function HtmlSitemapPage() {
         <Breadcrumb items={[{ label: 'Sitemap' }]} />
         <h1 className="text-3xl font-bold mb-2">HTML Sitemap</h1>
         <p className="text-slate-500 mb-8 text-sm">
-          All {calculators.length} calculators and pages on Calcify. XML sitemap:{' '}
+          All {calculators.length} calculators and pages on {SITE_NAME}. XML sitemap:{' '}
           <a href="/sitemap.xml" className="text-blue-600 dark:text-blue-400 hover:underline">
             sitemap.xml
           </a>

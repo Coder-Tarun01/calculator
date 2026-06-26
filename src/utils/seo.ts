@@ -2,11 +2,11 @@ import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, CATEGORY_LABELS } from '@/consta
 import type { FAQItem, CalculatorMeta, CalculatorContent } from '@/types'
 
 export const SEO_DEFAULTS = {
-  author: 'Calcify',
+  author: SITE_NAME,
   locale: 'en',
   localeAlternate: 'en-IN',
   themeColor: '#2563eb',
-  twitterSite: '@calcify',
+  twitterSite: '@calchub',
   ogImage: `${SITE_URL}/favicon.svg`,
 } as const
 

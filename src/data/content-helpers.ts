@@ -1,4 +1,5 @@
 import type { CalculatorContent, FAQItem, WorkedExample } from '@/types'
+import { SITE_NAME } from '@/constants'
 
 export function buildContent(
   meta: { name: string; description: string },
@@ -43,9 +44,9 @@ export function buildContent(
 export function padFaqs(faqs: FAQItem[], name: string, extras: FAQItem[] = []): FAQItem[] {
   const combined = [...faqs, ...extras]
   const defaults: FAQItem[] = [
-    { question: `Is the ${name} free?`, answer: `Yes, ${name} on Calcify is completely free with no registration required.` },
+    { question: `Is the ${name} free?`, answer: `Yes, ${name} on ${SITE_NAME} is completely free with no registration required.` },
     { question: 'How accurate are the results?', answer: 'Results use standard formulas and provide reliable estimates. For official decisions, verify with your bank, employer, or tax advisor.' },
-    { question: 'Can I use this on my phone?', answer: 'Yes, all Calcify calculators are mobile-friendly and work on any device.' },
+    { question: 'Can I use this on my phone?', answer: `Yes, all ${SITE_NAME} calculators are mobile-friendly and work on any device.` },
     { question: 'Are my inputs saved?', answer: 'Your inputs stay on your device. Favorites and history are stored locally in your browser.' },
     { question: 'Can I share my results?', answer: 'Yes, use the Share or Copy buttons to share results or a link with pre-filled values.' },
   ]

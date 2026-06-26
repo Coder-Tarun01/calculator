@@ -1,4 +1,4 @@
-# Calcify — Premium Online Calculator Platform
+# Calchub — Premium Online Calculator Hub
 
 A world-class online calculator platform built with React, featuring instant calculations, beautiful charts, dark mode, SEO optimization, and a scalable architecture.
 
