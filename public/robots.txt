@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # HTML sitemap: /sitemap
-Sitemap: https://calchub.vercel.app/sitemap.xml
+Sitemap: https://calcstudio.vercel.app/sitemap.xml

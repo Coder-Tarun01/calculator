@@ -6,7 +6,7 @@ export const SEO_DEFAULTS = {
   locale: 'en',
   localeAlternate: 'en-IN',
   themeColor: '#2563eb',
-  twitterSite: '@calchub',
+  twitterSite: '@calcstudio',
   ogImage: `${SITE_URL}/favicon.svg`,
 } as const
 

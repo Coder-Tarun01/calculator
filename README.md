@@ -1,4 +1,4 @@
-# Calchub — Premium Online Calculator Hub
+# CalcStudio — Premium Online Calculator Studio
 
 A world-class online calculator platform built with React, featuring instant calculations, beautiful charts, dark mode, SEO optimization, and a scalable architecture.
 
@@ -30,8 +30,8 @@ npm run preview
 
 ## Deploy to Vercel
 
-1. Rename your Vercel project to **`calchub`** (Settings → General → Project Name)  
-   → Live URL: **https://calchub.vercel.app**
+1. Rename your Vercel project to **`calcstudio`** (Settings → General → Project Name)  
+   → Live URL: **https://calcstudio.vercel.app**
 2. Connect this GitHub repo or run:
 
 ```bash

@@ -57,8 +57,8 @@ export function ContactPage() {
         </p>
         <div className="card p-6 space-y-4">
           <p className="text-sm text-slate-500">Email us at</p>
-          <a href="mailto:hello@calchub.app" className="text-lg font-medium text-blue-600 dark:text-blue-400 hover:underline">
-            hello@calchub.app
+          <a href="mailto:hello@calcstudio.app" className="text-lg font-medium text-blue-600 dark:text-blue-400 hover:underline">
+            hello@calcstudio.app
           </a>
         </div>
       </div>
