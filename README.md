@@ -2,6 +2,8 @@
 
 A world-class online calculator platform built with React, featuring instant calculations, beautiful charts, dark mode, SEO optimization, and a scalable architecture.
 
+🌐 **Live Demo:** https://calcstudio.vercel.app
+
 ## Tech Stack
 
 - React 19 + TypeScript
@@ -19,7 +21,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173)
+Open http://localhost:5173
 
 ## Build
 
@@ -30,8 +32,9 @@ npm run preview
 
 ## Deploy to Vercel
 
-1. Rename your Vercel project to **`calcstudio`** (Settings → General → Project Name)  
+1. Rename your Vercel project to **`calcstudio`** (Settings → General → Project Name)
    → Live URL: **https://calcstudio.vercel.app**
+
 2. Connect this GitHub repo or run:
 
 ```bash
@@ -41,8 +44,8 @@ npx vercel
 ## Adding a New Calculator
 
 1. Create `src/calculators/YourCalculator.tsx`
-2. Add entry to `src/data/calculators.ts` in `calculatorRegistry`
-3. Add URL to `public/sitemap.xml`
+2. Add an entry to `src/data/calculators.ts` in `calculatorRegistry`
+3. Add the URL to `public/sitemap.xml`
 
 That's it — routing, search, categories, and SEO are handled automatically.
 
@@ -60,11 +63,11 @@ That's it — routing, search, categories, and SEO are handled automatically.
 - Copy, share, print, PDF export
 - Full SEO with structured data
 - Mobile-first responsive design
-- Accessible (ARIA, keyboard nav)
+- Accessible (ARIA, keyboard navigation)
 
 ## Project Structure
 
-```
+```text
 src/
   calculators/     # Individual calculator pages
   components/      # Reusable UI components
