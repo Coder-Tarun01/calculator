@@ -288,6 +288,63 @@ export const genericConfigs: GenericCalculatorConfig[] = [
       { id: 'months', label: 'Months to Cover', type: 'number', defaultValue: 6, min: 3, max: 12, step: 1, unit: 'months' },
     ],
   }),
+  defineConfig({
+    id: 'step-up-sip',
+    slug: 'step-up-sip-calculator',
+    name: 'Step Up SIP Calculator',
+    shortName: 'Step-Up SIP',
+    description:
+      'Calculate mutual fund returns when you increase your SIP amount every year — plan step-up investments with compounding.',
+    category: 'finance',
+    keywords: [
+      'step up sip calculator',
+      'step-up sip',
+      'increasing sip',
+      'sip top up calculator',
+      'mutual fund step up',
+    ],
+    icon: 'TrendingUp',
+    relatedIds: ['sip', 'compound-interest', 'retirement', 'cagr'],
+    addedAt: '2026-07-03T00:00:00.000Z',
+    popular: true,
+    isNew: true,
+    trending: true,
+    fields: [
+      { id: 'monthly', label: 'Starting Monthly SIP', type: 'currency', defaultValue: 10000, min: 500, max: 1000000, step: 500 },
+      { id: 'stepUp', label: 'Annual Step-Up', type: 'percent', defaultValue: 10, min: 0, max: 50, step: 1, unit: '% per year' },
+      { id: 'rate', label: 'Expected Annual Return', type: 'percent', defaultValue: 12, min: 1, max: 30, step: 0.5, unit: '% p.a.' },
+      { id: 'years', label: 'Investment Period', type: 'years', defaultValue: 15, min: 1, max: 40, step: 1, unit: 'years' },
+    ],
+  }),
+  defineConfig({
+    id: 'stock-average',
+    slug: 'stock-average-calculator',
+    name: 'Stock Average Calculator',
+    shortName: 'Stock Avg',
+    description:
+      'Calculate weighted average buy price when you purchase the same stock at different prices — essential for averaging down.',
+    category: 'finance',
+    keywords: [
+      'stock average calculator',
+      'average stock price',
+      'share average price',
+      'stock averaging',
+      'weighted average price',
+    ],
+    icon: 'LineChart',
+    relatedIds: ['roi', 'cagr', 'sip', 'compound-interest'],
+    addedAt: '2026-07-03T00:00:00.000Z',
+    popular: true,
+    isNew: true,
+    fields: [
+      { id: 'qty1', label: 'Purchase 1 — Shares', type: 'number', defaultValue: 100, min: 1, max: 1000000, step: 1, unit: 'shares' },
+      { id: 'price1', label: 'Purchase 1 — Price per Share', type: 'currency', defaultValue: 250, min: 1, step: 1 },
+      { id: 'qty2', label: 'Purchase 2 — Shares', type: 'number', defaultValue: 50, min: 0, max: 1000000, step: 1, unit: 'shares', hint: 'Set to 0 if not applicable' },
+      { id: 'price2', label: 'Purchase 2 — Price per Share', type: 'currency', defaultValue: 200, min: 0, step: 1 },
+      { id: 'qty3', label: 'Purchase 3 — Shares', type: 'number', defaultValue: 0, min: 0, max: 1000000, step: 1, unit: 'shares', hint: 'Optional third purchase' },
+      { id: 'price3', label: 'Purchase 3 — Price per Share', type: 'currency', defaultValue: 0, min: 0, step: 1 },
+    ],
+  }),
 
   // ── Health (7) ────────────────────────────────────────────────────────────
   defineConfig({

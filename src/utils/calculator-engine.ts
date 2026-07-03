@@ -7,6 +7,8 @@ import {
   calculatePercentage,
   calculateSalary,
   calculateSIP,
+  calculateStepUpSIP,
+  calculateStockAverage,
 } from '@/utils/calculations'
 import { formatIndianCurrency, formatNumber, formatPercent } from '@/utils/format'
 
@@ -952,6 +954,84 @@ function computeSIPWrapper(inputs: Record<string, number | string>): ReturnType<
   }
 }
 
+function computeStepUpSIP(inputs: Record<string, number | string>): ReturnType<ComputeFn> {
+  const monthly = num(inputs, 'monthly')
+  const stepUp = num(inputs, 'stepUp')
+  const rate = num(inputs, 'rate')
+  const years = num(inputs, 'years')
+  const { invested, returns, total, finalMonthly } = calculateStepUpSIP(monthly, stepUp, rate, years)
+  const plainSip = calculateSIP(monthly, rate, years)
+  const extraGain = total - plainSip.total
+
+  return {
+    results: [
+      { label: 'Maturity Value', value: formatIndianCurrency(total), highlight: true },
+      { label: 'Total Invested', value: formatIndianCurrency(invested) },
+      { label: 'Wealth Gained', value: formatIndianCurrency(returns) },
+      { label: 'Final Monthly SIP', value: formatIndianCurrency(finalMonthly) },
+      {
+        label: 'vs Plain SIP',
+        value: extraGain >= 0 ? `+${formatIndianCurrency(extraGain)} more` : formatIndianCurrency(extraGain),
+        sublabel: `Plain SIP at ${formatIndianCurrency(monthly)}/mo`,
+      },
+    ],
+    resultText: `Step-up SIP maturity: ${formatIndianCurrency(total)} (invested ${formatIndianCurrency(invested)})`,
+    shareParams: {
+      monthly: String(monthly),
+      stepUp: String(stepUp),
+      rate: String(rate),
+      years: String(years),
+    },
+    chartData: [
+      { name: 'Invested', value: Math.round(invested), color: '#3b82f6' },
+      { name: 'Returns', value: Math.round(returns), color: '#22c55e' },
+    ],
+  }
+}
+
+function computeStockAverage(inputs: Record<string, number | string>): ReturnType<ComputeFn> {
+  const lots = [
+    { qty: num(inputs, 'qty1'), price: num(inputs, 'price1') },
+    { qty: num(inputs, 'qty2'), price: num(inputs, 'price2') },
+    { qty: num(inputs, 'qty3'), price: num(inputs, 'price3') },
+  ]
+  const { totalQty, totalCost, averagePrice, lotCount } = calculateStockAverage(lots)
+
+  if (lotCount === 0 || totalQty <= 0) {
+    return {
+      results: [{ label: 'Average Price', value: '—', highlight: true }],
+      resultText: 'Enter at least one purchase with quantity and price',
+    }
+  }
+
+  const lotBreakdown = lots
+    .filter((l) => l.qty > 0 && l.price > 0)
+    .map((l, i) => ({
+      name: `Lot ${i + 1}`,
+      value: Math.round(l.qty * l.price),
+      color: ['#3b82f6', '#8b5cf6', '#f59e0b'][i] ?? '#64748b',
+    }))
+
+  return {
+    results: [
+      { label: 'Average Buy Price', value: formatIndianCurrency(averagePrice), highlight: true },
+      { label: 'Total Shares', value: formatNumber(totalQty, 0) },
+      { label: 'Total Investment', value: formatIndianCurrency(totalCost) },
+      { label: 'Purchases', value: String(lotCount) },
+    ],
+    resultText: `Average price: ${formatIndianCurrency(averagePrice)} for ${formatNumber(totalQty, 0)} shares`,
+    shareParams: {
+      qty1: String(num(inputs, 'qty1')),
+      price1: String(num(inputs, 'price1')),
+      qty2: String(num(inputs, 'qty2')),
+      price2: String(num(inputs, 'price2')),
+      qty3: String(num(inputs, 'qty3')),
+      price3: String(num(inputs, 'price3')),
+    },
+    chartData: lotBreakdown.length > 1 ? lotBreakdown : undefined,
+  }
+}
+
 function computeSalaryWrapper(inputs: Record<string, number | string>): ReturnType<ComputeFn> {
   return computeEmployeeSalary(inputs)
 }
@@ -1018,6 +1098,8 @@ export const computeRegistry: Record<string, ComputeFn> = {
   age: computeAgeWrapper,
   gst: computeGSTWrapper,
   sip: computeSIPWrapper,
+  'step-up-sip': computeStepUpSIP,
+  'stock-average': computeStockAverage,
   salary: computeSalaryWrapper,
   percentage: computePercentageWrapper,
 }

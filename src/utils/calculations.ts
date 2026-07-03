@@ -81,6 +81,69 @@ export function calculateSIP(monthlyInvestment: number, annualReturn: number, ye
   return { invested, returns, total: accumulated, growth }
 }
 
+/** SIP with annual increase in monthly contribution (step-up % per year). */
+export function calculateStepUpSIP(
+  initialMonthly: number,
+  annualStepUpPercent: number,
+  annualReturn: number,
+  years: number,
+) {
+  const monthlyRate = annualReturn / 12 / 100
+  const totalMonths = years * 12
+  if (initialMonthly <= 0 || totalMonths <= 0) {
+    return { invested: 0, returns: 0, total: 0, growth: [], finalMonthly: initialMonthly }
+  }
+
+  let balance = 0
+  let totalInvested = 0
+  let currentMonthly = initialMonthly
+  const growth: { year: number; invested: number; value: number; monthly: number }[] = []
+
+  for (let m = 1; m <= totalMonths; m++) {
+    if (m > 1 && (m - 1) % 12 === 0) {
+      currentMonthly *= 1 + annualStepUpPercent / 100
+    }
+    if (monthlyRate === 0) {
+      balance += currentMonthly
+    } else {
+      balance = balance * (1 + monthlyRate) + currentMonthly
+    }
+    totalInvested += currentMonthly
+
+    if (m % 12 === 0 || m === totalMonths) {
+      growth.push({
+        year: Math.ceil(m / 12),
+        invested: totalInvested,
+        value: balance,
+        monthly: currentMonthly,
+      })
+    }
+  }
+
+  return {
+    invested: totalInvested,
+    returns: balance - totalInvested,
+    total: balance,
+    growth,
+    finalMonthly: currentMonthly,
+  }
+}
+
+/** Weighted average buy price across multiple stock purchases. */
+export function calculateStockAverage(lots: { qty: number; price: number }[]) {
+  let totalQty = 0
+  let totalCost = 0
+  const validLots = lots.filter((lot) => lot.qty > 0 && lot.price > 0)
+
+  for (const lot of validLots) {
+    totalQty += lot.qty
+    totalCost += lot.qty * lot.price
+  }
+
+  const averagePrice = totalQty > 0 ? totalCost / totalQty : 0
+  return { totalQty, totalCost, averagePrice, lotCount: validLots.length }
+}
+
 export function calculateGST(amount: number, rate: number, isInclusive: boolean) {
   if (amount <= 0) return { base: 0, gst: 0, total: 0 }
   if (isInclusive) {

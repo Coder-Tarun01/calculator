@@ -43,6 +43,8 @@ export const POPULAR_SEARCHES = [
   'BMI Calculator',
   'GST Calculator',
   'SIP Calculator',
+  'Step Up SIP Calculator',
+  'Stock Average Calculator',
   'Salary Calculator',
   'Percentage Calculator',
   'Loan Calculator',
