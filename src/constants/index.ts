@@ -1,7 +1,7 @@
 import type { CalculatorCategory } from '@/types'
 
 export const SITE_NAME = 'CalcStudio'
-export const SITE_URL = 'https://calcstudio.vercel.app'
+export const SITE_URL = 'https://calcstudio.taruninti.in'
 export const SITE_TAGLINE = 'Calculate Anything. Fast. Accurate. Free.'
 export const SITE_DESCRIPTION =
   'CalcStudio — premium online calculator studio with 50+ free finance, health, tax, math, and business tools. Instant results, beautiful charts, and zero ads.'

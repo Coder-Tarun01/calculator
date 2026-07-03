@@ -2,7 +2,7 @@
 
 A world-class online calculator platform built with React, featuring instant calculations, beautiful charts, dark mode, SEO optimization, and a scalable architecture.
 
-🌐 **Live Demo:** https://calcstudio.vercel.app
+🌐 **Live site:** https://calcstudio.taruninti.in
 
 ## Tech Stack
 
@@ -30,12 +30,11 @@ npm run build
 npm run preview
 ```
 
-## Deploy to Vercel
+## Deploy
 
-1. Rename your Vercel project to **`calcstudio`** (Settings → General → Project Name)
-   → Live URL: **https://calcstudio.vercel.app**
+Production URL: **https://calcstudio.taruninti.in**
 
-2. Connect this GitHub repo or run:
+Connect the GitHub repo to [Vercel](https://vercel.com) and add the custom domain `calcstudio.taruninti.in` in project Settings → Domains.
 
 ```bash
 npx vercel
