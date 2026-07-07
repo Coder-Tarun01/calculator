@@ -29,12 +29,18 @@ export interface FormulaSection {
 }
 
 export interface CalculatorContent {
+  /** What is this calculator? (H2) — distinct from short overview if provided */
+  whatIs?: string
+  /** Why use this calculator? (H2) */
+  whyUse?: string
   overview: string
   howItWorks?: string
   usageSteps: string[]
   advantages: string[]
   limitations?: string[]
   commonMistakes: string[]
+  tips?: string[]
+  conclusion?: string
   formula: FormulaSection
   examples: WorkedExample[]
   faqs: FAQItem[]

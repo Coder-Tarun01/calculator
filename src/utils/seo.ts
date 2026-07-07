@@ -23,6 +23,8 @@ export interface PageSEOInput {
   calculator?: CalculatorMeta
   content?: CalculatorContent
   lastUpdated?: string
+  /** Guide/article pages */
+  guide?: { headline: string; datePublished?: string; dateModified?: string }
   /** Homepage */
   includeOrganization?: boolean
   includeSearchAction?: boolean
@@ -231,6 +233,17 @@ export function buildPageSchemas(input: PageSEOInput): object[] {
         input.content.overview,
         input.path,
         input.lastUpdated?.split('T')[0],
+      ),
+    )
+  }
+
+  if (input.guide) {
+    schemas.push(
+      buildArticleSchema(
+        input.guide.headline,
+        input.description,
+        input.path,
+        input.guide.dateModified ?? input.guide.datePublished,
       ),
     )
   }

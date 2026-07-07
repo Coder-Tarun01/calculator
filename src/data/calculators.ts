@@ -1,12 +1,13 @@
 import { lazy } from 'react'
 import type { CalculatorDefinition, CalculatorMeta } from '@/types'
 import { buildContent, padFaqs, toLegacyExample } from '@/data/content-helpers'
+import { applySeoBundle, getSeoBundle } from '@/data/calculator-seo'
 import { genericConfigs } from '@/data/generic-configs'
 
 const GenericCalculator = lazy(() => import('@/calculators/GenericCalculator'))
 
 function makeGenericEntry(config: (typeof genericConfigs)[number]): CalculatorDefinition {
-  const content = buildContent(config, {
+  const baseContent = buildContent(config, {
     formula: {
       title: `${config.name} Formula`,
       description: `Standard calculation used by ${config.name}.`,
@@ -27,6 +28,7 @@ function makeGenericEntry(config: (typeof genericConfigs)[number]): CalculatorDe
       },
     ],
   })
+  const content = applySeoBundle(baseContent, getSeoBundle(config.id))
   return {
     ...config,
     component: GenericCalculator,
@@ -42,7 +44,8 @@ function custom(
   component: CalculatorDefinition['component'],
   contentPartial: Parameters<typeof buildContent>[1],
 ): CalculatorDefinition {
-  const content = buildContent(meta, contentPartial)
+  const baseContent = buildContent(meta, contentPartial)
+  const content = applySeoBundle(baseContent, getSeoBundle(meta.id))
   return {
     ...meta,
     component,

@@ -43,6 +43,16 @@ export function Navbar() {
               </Link>
             ))}
             <Link
+              to="/guides"
+              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                location.pathname.startsWith('/guides')
+                  ? 'text-blue-600 bg-blue-50 dark:bg-blue-950/50 dark:text-blue-400'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              Guides
+            </Link>
+            <Link
               to="/all-calculators"
               className="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
@@ -107,6 +117,13 @@ export function Navbar() {
                     {cat.name}
                   </Link>
                 ))}
+                <Link
+                  to="/guides"
+                  onClick={() => setMobileOpen(false)}
+                  className="px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  Guides
+                </Link>
                 <Link
                   to="/all-calculators"
                   onClick={() => setMobileOpen(false)}

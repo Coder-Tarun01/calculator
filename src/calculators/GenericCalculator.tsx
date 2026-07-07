@@ -7,7 +7,9 @@ import { SliderInput } from '@/components/SliderInput'
 import { InputField } from '@/components/InputField'
 import { PieChartCard } from '@/components/Charts'
 import { getGenericConfigBySlug } from '@/data/generic-configs'
+import { getCalculatorBySlug } from '@/data/calculators'
 import { buildContent, padFaqs, toLegacyExample } from '@/data/content-helpers'
+import { applySeoBundle, getSeoBundle } from '@/data/calculator-seo'
 import { runCompute } from '@/utils/calculator-engine'
 import { useTrackCalculator } from '@/hooks'
 import type { CalculatorField, CalculatorMeta } from '@/types'
@@ -134,39 +136,45 @@ export default function GenericCalculator() {
   if (!config) return <Navigate to="/" replace />
 
   const meta: CalculatorMeta = config
-  const content = buildContent(meta, {
-    formula: {
-      title: `${config.name} Formula`,
-      description: `Standard formula used by the ${config.name} for accurate results.`,
-      formula: 'See calculation breakdown in results above.',
-    },
-    faqs: padFaqs(
-      [
-        {
-          question: `What is ${config.name}?`,
-          answer: config.description,
+  const registryEntry = getCalculatorBySlug(slug)
+  const content =
+    registryEntry?.content ??
+    applySeoBundle(
+      buildContent(meta, {
+        formula: {
+          title: `${config.name} Formula`,
+          description: `Standard formula used by the ${config.name} for accurate results.`,
+          formula: 'See calculation breakdown in results above.',
         },
-        {
-          question: `How do I use ${config.name}?`,
-          answer: 'Enter your values in the input fields. Results update instantly as you type — no button needed.',
-        },
-      ],
-      config.name,
-    ),
-    examples: [
-      {
-        title: 'Example Scenario',
-        inputs: config.fields.slice(0, 3).map((f) => ({
-          label: f.label,
-          value: String(f.defaultValue),
-        })),
-        result: {
-          label: 'Result',
-          value: computed?.results[0]?.value ?? '—',
-        },
-      },
-    ],
-  })
+        faqs: padFaqs(
+          [
+            {
+              question: `What is ${config.name}?`,
+              answer: config.description,
+            },
+            {
+              question: `How do I use ${config.name}?`,
+              answer: 'Enter your values in the input fields. Results update instantly as you type — no button needed.',
+            },
+          ],
+          config.name,
+        ),
+        examples: [
+          {
+            title: 'Example Scenario',
+            inputs: config.fields.slice(0, 3).map((f) => ({
+              label: f.label,
+              value: String(f.defaultValue),
+            })),
+            result: {
+              label: 'Result',
+              value: computed?.results[0]?.value ?? '—',
+            },
+          },
+        ],
+      }),
+      getSeoBundle(config.id),
+    )
 
   const inputStrings = Object.fromEntries(
     Object.entries(inputs).map(([k, v]) => [k, String(v)]),

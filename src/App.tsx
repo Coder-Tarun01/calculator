@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, lazy } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { ThemeProvider } from '@/contexts/ThemeContext'
@@ -23,6 +23,9 @@ import { calculatorRegistry } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { CalculatorPageSkeleton } from '@/components/Skeleton'
 import { analytics } from '@/services/analytics'
+
+const GuidesPage = lazy(() => import('@/pages/GuidesPage').then((m) => ({ default: m.GuidesPage })))
+const GuideRoutePage = lazy(() => import('@/pages/GuideRoutePage'))
 
 function AnalyticsTracker() {
   const location = useLocation()
@@ -51,6 +54,8 @@ export function App() {
                               <Route element={<MainLayout />}>
                                 <Route index element={<HomePage />} />
                                 <Route path="all-calculators" element={<AllCalculatorsPage />} />
+                                <Route path="guides" element={<GuidesPage />} />
+                                <Route path="guides/:slug" element={<GuideRoutePage />} />
                                 <Route path="sitemap" element={<HtmlSitemapPage />} />
                                 <Route path="about" element={<AboutPage />} />
                                 <Route path="contact" element={<ContactPage />} />

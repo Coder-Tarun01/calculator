@@ -11,7 +11,9 @@ import {
   getRelatedCalculators,
   getCalculatorsByCategory,
   calculators,
+  getCalculatorBySlug,
 } from '@/data/calculators'
+import { getGuideByCalculatorId } from '@/data/guides/registry'
 import { getCategoryById, categories } from '@/data/categories'
 import { CATEGORY_LABELS, SITE_NAME } from '@/constants'
 import {
@@ -90,7 +92,9 @@ export function CalculatorLayout({
   const popularInCategory = getCalculatorsByCategory(meta.category)
     .filter((c) => c.popular && c.id !== meta.id)
     .slice(0, 4)
-  const richContent = content ?? buildContentFromLegacy(meta, faqs, formula, example)
+  const registryContent = getCalculatorBySlug(meta.slug)?.content
+  const richContent = content ?? registryContent ?? buildContentFromLegacy(meta, faqs, formula, example)
+  const linkedGuide = getGuideByCalculatorId(meta.id)
   const seoTitle = buildCalculatorSeoTitle(meta)
   const seoDescription = buildCalculatorSeoDescription(meta)
   const lastUpdatedLabel = formatLastUpdated(meta.addedAt)
@@ -161,7 +165,12 @@ export function CalculatorLayout({
         </div>
 
         <div className="mt-12 space-y-6">
-          <RichContentSections content={richContent} lastUpdated={lastUpdatedLabel} />
+          <RichContentSections
+            content={richContent}
+            lastUpdated={lastUpdatedLabel}
+            calculatorName={meta.name}
+            calculatorMeta={meta}
+          />
           <FeedbackWidget calculatorId={meta.id} calculatorName={meta.name} />
         </div>
 
@@ -196,6 +205,13 @@ export function CalculatorLayout({
                 Browse all {calculators.length}+ tools
               </Link>
             </li>
+            {linkedGuide && (
+              <li>
+                <Link to={`/guides/${linkedGuide.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                  Read {meta.shortName} guide
+                </Link>
+              </li>
+            )}
             {popularInCategory.slice(0, 2).map((c) => (
               <li key={c.id}>
                 <Link to={`/${c.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">

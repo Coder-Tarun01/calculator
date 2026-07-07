@@ -3,6 +3,7 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
 import { calculators } from '@/data/calculators'
 import { categories } from '@/data/categories'
+import { guides } from '@/data/guides/registry'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { SITE_NAME } from '@/constants'
 
@@ -27,7 +28,7 @@ export function HtmlSitemapPage() {
         <Breadcrumb items={[{ label: 'Sitemap' }]} />
         <h1 className="text-3xl font-bold mb-2">HTML Sitemap</h1>
         <p className="text-slate-500 mb-8 text-sm">
-          All {calculators.length} calculators and pages on {SITE_NAME}. XML sitemap:{' '}
+          All {calculators.length} calculators, {guides.length} guides, and pages on {SITE_NAME}. XML sitemap:{' '}
           <a href="/sitemap.xml" className="text-blue-600 dark:text-blue-400 hover:underline">
             sitemap.xml
           </a>
@@ -39,6 +40,7 @@ export function HtmlSitemapPage() {
             {[
               { label: 'Home', path: '/' },
               { label: 'All Calculators', path: '/all-calculators' },
+              { label: 'Guides', path: '/guides' },
               { label: 'About', path: '/about' },
               { label: 'Contact', path: '/contact' },
               { label: 'Privacy Policy', path: '/privacy' },
@@ -47,6 +49,21 @@ export function HtmlSitemapPage() {
               <li key={p.path}>
                 <Link to={p.path} className="text-blue-600 dark:text-blue-400 hover:underline">
                   {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-lg font-semibold mb-3">
+            Guides <span className="text-slate-400 font-normal text-sm">({guides.length})</span>
+          </h2>
+          <ul className="grid sm:grid-cols-2 gap-1 text-sm">
+            {guides.map((guide) => (
+              <li key={guide.slug}>
+                <Link to={`/guides/${guide.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                  {guide.title}
                 </Link>
               </li>
             ))}
