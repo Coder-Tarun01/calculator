@@ -25,6 +25,8 @@ export function SEOHead({
   lastUpdated,
   includeOrganization,
   includeSearchAction,
+  itemList,
+  howTo,
 }: SEOHeadProps) {
   const pageTitle = buildPageTitle(title)
   const canonical = buildCanonicalUrl(path)
@@ -39,6 +41,8 @@ export function SEOHead({
     lastUpdated,
     includeOrganization,
     includeSearchAction,
+    itemList,
+    howTo,
   })
   const hrefLangs = buildHrefLangLinks(path)
 

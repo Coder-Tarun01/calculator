@@ -35,6 +35,14 @@ function AnalyticsTracker() {
   return null
 }
 
+function ScrollToTopOnRouteChange() {
+  const location = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [location.pathname])
+  return null
+}
+
 export function App() {
   return (
     <HelmetProvider>
@@ -49,6 +57,7 @@ export function App() {
                       <BrowserRouter>
                         <ErrorBoundary>
                           <AnalyticsTracker />
+                          <ScrollToTopOnRouteChange />
                           <Suspense fallback={<CalculatorPageSkeleton />}>
                             <Routes>
                               <Route element={<MainLayout />}>

@@ -1,4 +1,5 @@
 import type { jsPDF as JsPDFType } from 'jspdf'
+import { SITE_NAME, SITE_URL } from '@/constants'
 
 interface PdfExportOptions {
   title: string
@@ -10,6 +11,34 @@ interface PdfExportOptions {
 async function loadJsPDF() {
   const { default: jsPDF } = await import('jspdf')
   return jsPDF
+}
+
+function addBrandingToAllPages(pdf: JsPDFType, title: string) {
+  const pages =
+    typeof (pdf as unknown as { getNumberOfPages?: () => number }).getNumberOfPages === 'function'
+      ? (pdf as unknown as { getNumberOfPages: () => number }).getNumberOfPages()
+      : Math.max(1, (pdf.internal.pages?.length ?? 2) - 1)
+  const pageWidth = pdf.internal.pageSize.getWidth()
+  const pageHeight = pdf.internal.pageSize.getHeight()
+  const generatedAt = new Date().toLocaleString()
+
+  for (let page = 1; page <= pages; page++) {
+    pdf.setPage(page)
+
+    // Header branding
+    pdf.setFontSize(10)
+    pdf.setTextColor(37, 99, 235)
+    pdf.text(SITE_NAME, 10, 8)
+    pdf.setFontSize(8)
+    pdf.setTextColor(100, 116, 139)
+    pdf.text(SITE_URL, pageWidth - 10, 8, { align: 'right' })
+
+    // Footer branding
+    pdf.setFontSize(8)
+    pdf.setTextColor(100, 116, 139)
+    pdf.text(`${title} • ${generatedAt}`, 10, pageHeight - 6)
+    pdf.text(`Page ${page} of ${pages}`, pageWidth - 10, pageHeight - 6, { align: 'right' })
+  }
 }
 
 function formatDateDisplay(isoDate: string): string {
@@ -211,6 +240,7 @@ export async function exportTextPdf({ title, resultText, slug }: PdfExportOption
     y += lineHeight
   }
 
+  addBrandingToAllPages(pdf, title)
   pdf.save(`${slug}-results.pdf`)
 }
 
@@ -264,6 +294,7 @@ export async function exportElementPdf({ title, resultText, slug, element }: Pdf
     const pdf = new jsPDF('p', 'mm', 'a4')
     pdf.setProperties({ title })
     addCanvasToPdf(pdf, canvas)
+    addBrandingToAllPages(pdf, title)
     pdf.save(`${slug}-results.pdf`)
   } catch {
     await exportTextPdf({ title, resultText, slug })

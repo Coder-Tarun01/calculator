@@ -1,5 +1,6 @@
 import type { GenericCalculatorConfig } from '@/types'
 import { LOAN_FIELDS } from '@/utils/calculator-engine'
+import { supportsVaddi as isVaddiEligible } from '@/data/vaddi-eligible'
 
 type ConfigInput = Omit<GenericCalculatorConfig, 'computeId'> & { computeId?: string }
 
@@ -14,6 +15,7 @@ const loanDefaults = (overrides: Partial<ConfigInput>): GenericCalculatorConfig 
     keywords: ['loan calculator', 'emi', 'interest', 'monthly payment'],
     icon: 'Landmark',
     relatedIds: ['home-loan', 'personal-loan', 'compound-interest', 'fd'],
+    supportsVaddi: true,
     ...overrides,
   } as ConfigInput)
 
@@ -90,6 +92,7 @@ export const genericConfigs: GenericCalculatorConfig[] = [
     relatedIds: ['simple-interest', 'fd', 'cagr', 'ppf'],
     addedAt: '2025-04-05T00:00:00.000Z',
     popular: true,
+    supportsVaddi: true,
     fields: [
       { id: 'principal', label: 'Principal Amount', type: 'currency', defaultValue: 100000, min: 1000, step: 1000 },
       { id: 'rate', label: 'Annual Interest Rate', type: 'percent', defaultValue: 8, min: 1, max: 30, step: 0.1, unit: '% p.a.' },
@@ -112,6 +115,7 @@ export const genericConfigs: GenericCalculatorConfig[] = [
     icon: 'Percent',
     relatedIds: ['compound-interest', 'fd', 'loan', 'roi'],
     addedAt: '2025-04-20T00:00:00.000Z',
+    supportsVaddi: true,
     fields: [
       { id: 'principal', label: 'Principal Amount', type: 'currency', defaultValue: 100000, min: 1000, step: 1000 },
       { id: 'rate', label: 'Annual Rate', type: 'percent', defaultValue: 7, min: 1, max: 30, step: 0.1, unit: '% p.a.' },
@@ -849,6 +853,13 @@ export const genericConfigs: GenericCalculatorConfig[] = [
     ],
   }),
 ]
+
+// Keep Vaddi opt-in in sync with the central allowlist (non-breaking additive flag)
+for (const config of genericConfigs) {
+  if (isVaddiEligible(config.id)) {
+    config.supportsVaddi = true
+  }
+}
 
 export function getGenericConfigBySlug(slug: string): GenericCalculatorConfig | undefined {
   return genericConfigs.find((c) => c.slug === slug)

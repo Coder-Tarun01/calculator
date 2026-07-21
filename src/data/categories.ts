@@ -9,6 +9,14 @@ export const categories: CategoryMeta[] = [
     icon: 'Wallet',
   },
   {
+    id: 'rupee-interest',
+    slug: 'rupee-interest',
+    name: 'Rupee Interest Calculators',
+    description:
+      'Free Vaddi calculator & rupee interest tools — convert ₹ per ₹100 quotes for EMI, loans, FD, and interest.',
+    icon: 'IndianRupee',
+  },
+  {
     id: 'health',
     slug: 'health',
     name: 'Health Calculators',

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
-import { calculators } from '@/data/calculators'
+import { calculators, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { guides } from '@/data/guides/registry'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
@@ -10,7 +10,7 @@ import { SITE_NAME } from '@/constants'
 export function HtmlSitemapPage() {
   const byCategory = categories.map((cat) => ({
     ...cat,
-    calcs: calculators.filter((c) => c.category === cat.id),
+    calcs: getCalculatorsByCategory(cat.id),
   }))
 
   return (

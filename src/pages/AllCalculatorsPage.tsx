@@ -4,7 +4,7 @@ import { CalculatorCard } from '@/components/CalculatorCard'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
 import { SearchBar } from '@/components/SearchBar'
-import { calculators } from '@/data/calculators'
+import { calculators, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { CATEGORY_LABELS } from '@/constants'
 import type { CalculatorCategory } from '@/types'
@@ -12,8 +12,7 @@ import { STATIC_PAGE_SEO } from '@/data/seo-meta'
 
 export function AllCalculatorsPage() {
   const [filter, setFilter] = useState<CalculatorCategory | 'all'>('all')
-  const filtered =
-    filter === 'all' ? calculators : calculators.filter((c) => c.category === filter)
+  const filtered = filter === 'all' ? calculators : getCalculatorsByCategory(filter)
 
   return (
     <>

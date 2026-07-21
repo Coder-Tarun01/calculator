@@ -6,7 +6,7 @@ import { CalculatorCard } from '@/components/CalculatorCard'
 import { CategoryCard } from '@/components/CalculatorCard'
 import { SEOHead } from '@/components/SEOHead'
 import { FAQSection } from '@/components/RichContentSections'
-import { calculators, getCalculatorById, getRecentlyAdded, getTrending } from '@/data/calculators'
+import { calculators, getCalculatorById, getRecentlyAdded, getTrending, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { CATEGORY_COLORS, SITE_NAME } from '@/constants'
 import { useRecent, useUsage } from '@/contexts/AppContext'
@@ -60,11 +60,21 @@ export function HomePage() {
               <br />
               <span className="gradient-text">Fast. Accurate. Free.</span>
             </h1>
-            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
-              {calculators.length}+ premium calculators for finance, health, tax, and more. Instant results with beautiful charts — no ads, no signup.
+            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+              {calculators.length}+ premium calculators for finance, health, tax, and more — including free Vaddi /
+              rupee interest tools. Instant results with beautiful charts — no ads, no signup.
             </p>
+            <div className="mb-10">
+              <Link
+                to="/rupee-interest"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 dark:text-teal-400 hover:underline"
+              >
+                Explore ₹ Interest (Vaddi) Calculators
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
             <div className="max-w-xl mx-auto">
-              <SearchBar placeholder="Search calculators... (EMI, BMI, GST, SIP)" />
+              <SearchBar placeholder="Search calculators... (EMI, Vaddi, BMI, GST, SIP)" />
             </div>
           </motion.div>
         </div>
@@ -96,7 +106,7 @@ export function HomePage() {
                 name={cat.name}
                 description={cat.description}
                 slug={cat.slug}
-                count={calculators.filter((c) => c.category === cat.id).length}
+                count={getCalculatorsByCategory(cat.id).length}
                 colorClass={CATEGORY_COLORS[cat.id]}
                 index={i}
               />

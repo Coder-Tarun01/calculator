@@ -21,5 +21,6 @@ export function applySeoBundle(
     formula: bundle.formula ?? base.formula,
     examples: bundle.examples?.length ? bundle.examples : base.examples,
     faqs: bundle.faqs?.length ? bundle.faqs : base.faqs,
+    vaddiSection: bundle.vaddiSection ?? base.vaddiSection,
   }
 }

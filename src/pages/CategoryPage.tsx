@@ -3,13 +3,30 @@ import { motion } from 'framer-motion'
 import { CalculatorCard } from '@/components/CalculatorCard'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
-import { FAQSection } from '@/components/RichContentSections'
+import {
+  FAQSection,
+  FormulaSection,
+  TipsSection,
+  ConclusionSection,
+} from '@/components/RichContentSections'
 import { getCategoryBySlug, categories } from '@/data/categories'
-import { getCalculatorsByCategory, getRecentlyAdded } from '@/data/calculators'
-import { CATEGORY_SEO, getCategorySeoTitle } from '@/data/seo-meta'
+import { getCalculatorsByCategory, getRecentlyAdded, calculatorBelongsToCategory } from '@/data/calculators'
+import { CATEGORY_SEO, getCategorySeoTitle, getCategoryKeywords } from '@/data/seo-meta'
 import { padFaqs } from '@/data/content-helpers'
 import { CATEGORY_LABELS } from '@/constants'
 import { truncateDescription } from '@/utils/seo'
+
+function Prose({ text }: { text: string }) {
+  return (
+    <div className="space-y-3">
+      {text.split(/\n\n+/).map((para, i) => (
+        <p key={i} className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed whitespace-pre-line">
+          {para}
+        </p>
+      ))}
+    </div>
+  )
+}
 
 export function CategoryPage() {
   const { pathname } = useLocation()
@@ -21,7 +38,7 @@ export function CategoryPage() {
   const calcs = getCalculatorsByCategory(cat.id)
   const seo = CATEGORY_SEO[cat.id]
   const popular = calcs.filter((c) => c.popular).slice(0, 6)
-  const recent = getRecentlyAdded(20).filter((c) => c.category === cat.id).slice(0, 4)
+  const recent = getRecentlyAdded(20).filter((c) => calculatorBelongsToCategory(c, cat.id)).slice(0, 4)
   const relatedCategories = categories.filter((c) => c.id !== cat.id).slice(0, 4)
 
   const breadcrumbs = [
@@ -29,6 +46,7 @@ export function CategoryPage() {
     { name: cat.name, path: `/${cat.slug}` },
   ]
   const categoryFaqs = padFaqs(seo.faqs, cat.name)
+  const hasRichSeo = !!(seo.whatIs || seo.howItWorks || seo.formula || seo.examples?.length)
 
   return (
     <>
@@ -36,9 +54,19 @@ export function CategoryPage() {
         title={getCategorySeoTitle(cat.id)}
         description={truncateDescription(seo.description)}
         path={`/${cat.slug}`}
-        keywords={[cat.name.toLowerCase(), `${cat.id} calculator`, 'free calculator']}
+        keywords={getCategoryKeywords(cat.id, seo)}
         faqs={categoryFaqs}
         breadcrumbs={breadcrumbs}
+        itemList={calcs.map((c) => ({ name: c.name, url: `/${c.slug}` }))}
+        howTo={
+          seo.howToSteps?.length
+            ? {
+                name: seo.title,
+                description: seo.description,
+                steps: seo.howToSteps,
+              }
+            : undefined
+        }
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Breadcrumb items={[{ label: cat.name }]} />
@@ -50,6 +78,16 @@ export function CategoryPage() {
           <p className="text-sm text-slate-500">
             <strong>Who should use these tools:</strong> {seo.audience}
           </p>
+          {cat.id === 'rupee-interest' && (
+            <p className="mt-4 text-sm">
+              <Link
+                to="/guides/vaddi-rupee-interest-calculator-guide"
+                className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+              >
+                Read the complete Vaddi &amp; rupee interest guide →
+              </Link>
+            </p>
+          )}
         </motion.header>
 
         {popular.length > 0 && (
@@ -81,6 +119,73 @@ export function CategoryPage() {
             </div>
           )}
         </section>
+
+        {hasRichSeo && (
+          <div className="mb-12 space-y-6">
+            {seo.whatIs && (
+              <section className="card p-6" aria-labelledby="cat-what-heading">
+                <h2 id="cat-what-heading" className="text-lg font-semibold mb-4">
+                  What is Vaddi / Rupee Interest?
+                </h2>
+                <Prose text={seo.whatIs} />
+              </section>
+            )}
+            {seo.whyUse && (
+              <section className="card p-6" aria-labelledby="cat-why-heading">
+                <h2 id="cat-why-heading" className="text-lg font-semibold mb-4">
+                  Why use a Vaddi calculator?
+                </h2>
+                <Prose text={seo.whyUse} />
+              </section>
+            )}
+            {seo.howItWorks && (
+              <section className="card p-6" aria-labelledby="cat-how-heading">
+                <h2 id="cat-how-heading" className="text-lg font-semibold mb-4">
+                  How to use these rupee interest tools
+                </h2>
+                <Prose text={seo.howItWorks} />
+                {seo.howToSteps && seo.howToSteps.length > 0 && (
+                  <ol className="mt-4 space-y-2 list-decimal list-inside text-sm text-slate-600 dark:text-slate-400">
+                    {seo.howToSteps.map((step, i) => (
+                      <li key={i}>{step}</li>
+                    ))}
+                  </ol>
+                )}
+              </section>
+            )}
+            {seo.formula && <FormulaSection formula={seo.formula} />}
+            {seo.examples && seo.examples.length > 0 && (
+              <section className="card p-6" aria-labelledby="cat-examples-heading">
+                <h2 id="cat-examples-heading" className="text-lg font-semibold mb-4">
+                  Worked examples
+                </h2>
+                <div className="space-y-6">
+                  {seo.examples.map((ex, i) => (
+                    <div key={i} className="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+                      <h3 className="font-medium mb-3">{ex.title}</h3>
+                      <dl className="grid sm:grid-cols-2 gap-2 text-sm mb-3">
+                        {ex.inputs.map((inp) => (
+                          <div key={inp.label}>
+                            <dt className="text-slate-500">{inp.label}</dt>
+                            <dd className="font-medium">{inp.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <p className="text-sm">
+                        <span className="text-slate-500">{ex.result.label}: </span>
+                        <span className="font-semibold text-blue-600 dark:text-blue-400">{ex.result.value}</span>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+            {seo.tips && seo.tips.length > 0 && <TipsSection items={seo.tips} title="Tips for Vaddi & rupee interest" />}
+            {seo.conclusion && (
+              <ConclusionSection text={seo.conclusion} title="Start with a free Vaddi calculator" />
+            )}
+          </div>
+        )}
 
         {recent.length > 0 && (
           <section className="mb-12" aria-labelledby="recent-cat-heading">

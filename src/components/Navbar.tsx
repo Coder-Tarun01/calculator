@@ -39,7 +39,7 @@ export function Navbar() {
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                {cat.name.replace(' Calculators', '')}
+                {cat.id === 'rupee-interest' ? '₹ Interest' : cat.name.replace(' Calculators', '')}
               </Link>
             ))}
             <Link

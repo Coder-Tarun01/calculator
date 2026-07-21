@@ -2,6 +2,7 @@ import { calculators, getCalculatorById } from '@/data/calculators'
 import { getCategoryById } from '@/data/categories'
 import { GUIDE_META_BY_CALCULATOR_ID } from './guide-meta'
 import { allGuideContent } from './content'
+import { VADDI_GUIDE } from './standalone-vaddi-guide'
 import type { Guide } from './types'
 
 function buildGuides(): Guide[] {
@@ -28,7 +29,7 @@ function buildGuides(): Guide[] {
     .filter((g): g is Guide => g !== null)
 }
 
-export const guides: Guide[] = buildGuides()
+export const guides: Guide[] = [...buildGuides(), VADDI_GUIDE]
 
 export function getGuideBySlug(slug: string): Guide | undefined {
   return guides.find((g) => g.slug === slug)

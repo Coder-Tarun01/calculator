@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
-import { Calculator } from 'lucide-react'
+import { Calculator, ArrowUp } from 'lucide-react'
 import { categories } from '@/data/categories'
 import { calculators } from '@/data/calculators'
 import { SITE_NAME, SITE_TAGLINE } from '@/constants'
 
 export function Footer() {
   const popular = calculators.filter((c) => c.popular).slice(0, 6)
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+  }
 
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 mt-auto">
@@ -82,7 +85,18 @@ export function Footer() {
           <p className="text-sm text-slate-500">
             © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
-          <p className="text-xs text-slate-400">Built for speed, accuracy, and accessibility.</p>
+          <div className="flex items-center gap-3">
+            <p className="text-xs text-slate-400">Built for speed, accuracy, and accessibility.</p>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-blue-600 bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-sm shadow-blue-500/40 hover:from-blue-700 hover:to-blue-600 transition-colors"
+              aria-label="Back to top"
+              title="Back to top"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

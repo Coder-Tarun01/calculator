@@ -18,6 +18,7 @@ export const STORAGE_KEYS = {
 
 export const CATEGORY_LABELS: Record<CalculatorCategory, string> = {
   finance: 'Finance',
+  'rupee-interest': 'Rupee Interest',
   health: 'Health',
   business: 'Business',
   tax: 'Tax',
@@ -29,6 +30,7 @@ export const CATEGORY_LABELS: Record<CalculatorCategory, string> = {
 
 export const CATEGORY_COLORS: Record<CalculatorCategory, string> = {
   finance: 'bg-emerald-500',
+  'rupee-interest': 'bg-teal-600',
   health: 'bg-rose-500',
   business: 'bg-violet-500',
   tax: 'bg-amber-500',
@@ -40,6 +42,8 @@ export const CATEGORY_COLORS: Record<CalculatorCategory, string> = {
 
 export const POPULAR_SEARCHES = [
   'EMI Calculator',
+  'Vaddi Calculator',
+  'Rupee Interest',
   'BMI Calculator',
   'GST Calculator',
   'SIP Calculator',

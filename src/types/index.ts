@@ -1,5 +1,6 @@
 export type CalculatorCategory =
   | 'finance'
+  | 'rupee-interest'
   | 'health'
   | 'business'
   | 'tax'
@@ -44,6 +45,13 @@ export interface CalculatorContent {
   formula: FormulaSection
   examples: WorkedExample[]
   faqs: FAQItem[]
+  /** Optional additive section for Indian Rupee (Vaddi) interest — does not replace primary SEO */
+  vaddiSection?: {
+    whatIs: string
+    howItWorks: string
+    formula: FormulaSection
+    faqs: FAQItem[]
+  }
 }
 
 export interface CalculatorMeta {
@@ -99,6 +107,8 @@ export type ComputeFn = (inputs: Record<string, number | string>) => {
 export interface GenericCalculatorConfig extends CalculatorMeta {
   fields: CalculatorField[]
   computeId: string
+  /** Opt-in secondary ₹ Vaddi (local interest) mode — does not affect default % path */
+  supportsVaddi?: boolean
 }
 
 export interface CategoryMeta {

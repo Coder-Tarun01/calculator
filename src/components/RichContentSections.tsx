@@ -317,6 +317,58 @@ export function TipsSection({ items, title }: { items: string[]; title: string }
   )
 }
 
+export function VaddiSeoSection({
+  section,
+}: {
+  section: NonNullable<CalculatorContent['vaddiSection']>
+}) {
+  return (
+    <section className="card p-6 space-y-6" aria-labelledby="vaddi-seo-heading">
+      <h2 id="vaddi-seo-heading" className="text-lg font-semibold">
+        Indian Rupee (Vaddi) Interest Explained
+      </h2>
+      <div>
+        <h3 className="text-base font-medium mb-2">What is Vaddi?</h3>
+        <ProseBlock text={section.whatIs} />
+      </div>
+      <div>
+        <h3 className="text-base font-medium mb-2">How Vaddi works</h3>
+        <ProseBlock text={section.howItWorks} />
+      </div>
+      <div>
+        <h3 className="text-base font-medium mb-2">{section.formula.title}</h3>
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+          {section.formula.description}
+        </p>
+        <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 font-mono text-sm text-center overflow-x-auto">
+          {section.formula.formula}
+        </div>
+        {section.formula.variables && section.formula.variables.length > 0 && (
+          <dl className="mt-4 grid sm:grid-cols-2 gap-2">
+            {section.formula.variables.map((v) => (
+              <div key={v.symbol} className="text-sm">
+                <dt className="font-mono font-medium text-blue-600 dark:text-blue-400">{v.symbol}</dt>
+                <dd className="text-slate-500">{v.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+      <div>
+        <h3 className="text-base font-medium mb-3">Vaddi FAQs</h3>
+        <div className="space-y-3">
+          {section.faqs.map((faq, i) => (
+            <div key={i} className="border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3">
+              <p className="text-sm font-medium mb-1">{faq.question}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function ConclusionSection({ text, title }: { text: string; title: string }) {
   if (!text) return null
   return (
@@ -399,6 +451,7 @@ export function RichContentSections({
         <TipsSection items={content.tips} title={`Tips for Using the ${name}`} />
       )}
       <FAQSection faqs={content.faqs} />
+      {content.vaddiSection && <VaddiSeoSection section={content.vaddiSection} />}
       {content.conclusion && (
         <ConclusionSection text={content.conclusion} title={`Final Thoughts on the ${name}`} />
       )}

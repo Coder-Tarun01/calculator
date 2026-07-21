@@ -32,7 +32,9 @@ export function SearchBar({
   const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({})
   const containerRef = useRef<HTMLDivElement>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([])
   const navigate = useNavigate()
   const { searchHistory, addSearch } = useSearchHistory()
 
@@ -42,7 +44,7 @@ export function SearchBar({
   )
 
   const showPopular = !query.trim()
-  const displayList: CalculatorMeta[] = showPopular ? searchCalculators('') : filtered
+  const displayList: CalculatorMeta[] = filtered
 
   const updatePosition = useCallback(() => {
     if (!containerRef.current) return
@@ -80,7 +82,25 @@ export function SearchBar({
 
   useEffect(() => {
     setActiveIndex(0)
+    optionRefs.current = []
   }, [query, categoryFilter])
+
+  useEffect(() => {
+    if (!open) return
+    const listEl = listRef.current
+    const optionEl = optionRefs.current[activeIndex]
+    if (!listEl || !optionEl) return
+    const optionTop = optionEl.offsetTop
+    const optionBottom = optionTop + optionEl.offsetHeight
+    const viewTop = listEl.scrollTop
+    const viewBottom = viewTop + listEl.clientHeight
+
+    if (optionTop < viewTop) {
+      listEl.scrollTop = optionTop
+    } else if (optionBottom > viewBottom) {
+      listEl.scrollTop = optionBottom - listEl.clientHeight
+    }
+  }, [activeIndex, open, displayList.length])
 
   const select = (calc: CalculatorMeta) => {
     if (query.trim()) {
@@ -94,17 +114,39 @@ export function SearchBar({
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (!open) return
     if (e.key === 'ArrowDown') {
       e.preventDefault()
+      if (displayList.length === 0) return
+      if (!open) {
+        setOpen(true)
+        setActiveIndex(0)
+        return
+      }
       setActiveIndex((i) => Math.min(i + 1, displayList.length - 1))
-    } else if (e.key === 'ArrowUp') {
+      return
+    }
+
+    if (e.key === 'ArrowUp') {
       e.preventDefault()
+      if (displayList.length === 0) return
+      if (!open) {
+        setOpen(true)
+        setActiveIndex(0)
+        return
+      }
       setActiveIndex((i) => Math.max(i - 1, 0))
-    } else if (e.key === 'Enter' && displayList[activeIndex]) {
+      return
+    }
+
+    if (e.key === 'Enter') {
+      if (!displayList[activeIndex]) return
       e.preventDefault()
       select(displayList[activeIndex])
-    } else if (e.key === 'Escape') {
+      return
+    }
+
+    if (e.key === 'Escape') {
+      e.preventDefault()
       setOpen(false)
       inputRef.current?.blur()
     }
@@ -113,7 +155,7 @@ export function SearchBar({
   const dropdown = (
     <AnimatePresence>
       {open && (
-        <motion.div
+          <motion.div
           ref={dropdownRef}
           id="search-results"
           role="listbox"
@@ -143,7 +185,7 @@ export function SearchBar({
             ))}
           </div>
 
-          <div className="max-h-80 overflow-y-auto">
+          <div ref={listRef} className="max-h-80 overflow-y-auto scrollbar-hide">
             {showPopular && searchHistory.length > 0 && (
               <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800">
                 <p className="text-xs font-medium text-slate-400 flex items-center gap-1 mb-1">
@@ -192,6 +234,10 @@ export function SearchBar({
               displayList.map((calc, i) => (
                 <button
                   key={calc.id}
+                  id={`search-option-${calc.id}`}
+                  ref={(el) => {
+                    optionRefs.current[i] = el
+                  }}
                   type="button"
                   role="option"
                   aria-selected={i === activeIndex}
@@ -199,7 +245,9 @@ export function SearchBar({
                   onMouseEnter={() => setActiveIndex(i)}
                   className={cn(
                     'w-full flex items-center justify-between px-4 py-3 text-left transition-colors',
-                    i === activeIndex ? 'bg-blue-50 dark:bg-blue-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-800',
+                    i === activeIndex
+                      ? 'bg-blue-200 dark:bg-blue-800/70 dark:text-blue-50'
+                      : 'hover:bg-blue-100 dark:hover:bg-slate-700/80',
                   )}
                 >
                   <div>
@@ -221,7 +269,7 @@ export function SearchBar({
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden />
         <input
           ref={inputRef}
-          type="search"
+          type="text"
           value={query}
           onChange={(e) => { setQuery(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)}
@@ -235,6 +283,8 @@ export function SearchBar({
           aria-autocomplete="list"
           role="combobox"
           autoComplete="off"
+          inputMode="search"
+          enterKeyHint="search"
         />
         {query && (
           <button type="button" onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Clear search">

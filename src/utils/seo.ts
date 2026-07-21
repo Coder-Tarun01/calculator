@@ -25,6 +25,9 @@ export interface PageSEOInput {
   lastUpdated?: string
   /** Guide/article pages */
   guide?: { headline: string; datePublished?: string; dateModified?: string }
+  /** Category / collection pages */
+  itemList?: { name: string; url: string }[]
+  howTo?: { name: string; description: string; steps: string[] }
   /** Homepage */
   includeOrganization?: boolean
   includeSearchAction?: boolean
@@ -167,6 +170,30 @@ export function buildHowToSchema(name: string, description: string, steps: strin
   }
 }
 
+export function buildItemListSchema(
+  name: string,
+  description: string,
+  path: string,
+  items: { name: string; url: string }[],
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url: buildCanonicalUrl(path),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        url: item.url.startsWith('http') ? item.url : buildCanonicalUrl(item.url),
+      })),
+    },
+  }
+}
+
 export function buildArticleSchema(
   headline: string,
   description: string,
@@ -212,6 +239,16 @@ export function buildPageSchemas(input: PageSEOInput): object[] {
       datePublished: input.calculator?.addedAt?.split('T')[0],
     }),
   )
+
+  if (input.itemList?.length) {
+    schemas.push(buildItemListSchema(pageTitle, input.description, input.path, input.itemList))
+  }
+
+  if (input.howTo?.steps.length) {
+    schemas.push(
+      buildHowToSchema(input.howTo.name, input.howTo.description, input.howTo.steps, input.path),
+    )
+  }
 
   if (input.calculator && input.content) {
     schemas.push(

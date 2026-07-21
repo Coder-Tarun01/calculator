@@ -2,7 +2,10 @@ import { lazy } from 'react'
 import type { CalculatorDefinition, CalculatorMeta } from '@/types'
 import { buildContent, padFaqs, toLegacyExample } from '@/data/content-helpers'
 import { applySeoBundle, getSeoBundle } from '@/data/calculator-seo'
+import { attachVaddiSection } from '@/data/calculator-seo/vaddi-section'
 import { genericConfigs } from '@/data/generic-configs'
+import { supportsVaddi } from '@/data/vaddi-eligible'
+import { RUPEE_INTEREST_KEYWORDS } from '@/data/seo-meta'
 
 const GenericCalculator = lazy(() => import('@/calculators/GenericCalculator'))
 
@@ -28,7 +31,7 @@ function makeGenericEntry(config: (typeof genericConfigs)[number]): CalculatorDe
       },
     ],
   })
-  const content = applySeoBundle(baseContent, getSeoBundle(config.id))
+  const content = attachVaddiSection(applySeoBundle(baseContent, getSeoBundle(config.id)), config.id)
   return {
     ...config,
     component: GenericCalculator,
@@ -45,7 +48,7 @@ function custom(
   contentPartial: Parameters<typeof buildContent>[1],
 ): CalculatorDefinition {
   const baseContent = buildContent(meta, contentPartial)
-  const content = applySeoBundle(baseContent, getSeoBundle(meta.id))
+  const content = attachVaddiSection(applySeoBundle(baseContent, getSeoBundle(meta.id)), meta.id)
   return {
     ...meta,
     component,
@@ -113,11 +116,98 @@ const customDefinitions: CalculatorDefinition[] = [
     lazy(() => import('@/calculators/AgeCalculator')),
     { overview: 'Age Calculator gives precise age on any date — years, months, days, and total days lived.', usageSteps: ['Enter date of birth', 'Select target date', 'View detailed age breakdown'], advantages: ['Precise to the day', 'Works for any date', 'Great for forms and milestones'], commonMistakes: ['Date format confusion', 'Ignoring leap years in manual calculation'], formula: { title: 'Age Formula', description: 'Calendar difference between two dates.', formula: 'Age = Target Date − Birth Date' }, faqs: padFaqs([{ question: 'Can I calculate future age?', answer: 'Yes, set any target date.' }], 'Age Calculator'), examples: [{ title: 'Current Age', inputs: [{ label: 'DOB', value: '15 Jan 1990' }, { label: 'On', value: '26 Jun 2026' }], result: { label: 'Age', value: '36y 5m 11d' } }] },
   ),
+  custom(
+    {
+      id: 'stock-average',
+      slug: 'stock-average-calculator',
+      name: 'Stock Average Calculator',
+      shortName: 'Stock Avg',
+      description:
+        'Calculate weighted average buy price when you purchase the same stock at different prices — essential for averaging down.',
+      category: 'finance',
+      keywords: [
+        'stock average calculator',
+        'average stock price',
+        'share average price',
+        'stock averaging',
+        'weighted average price',
+      ],
+      icon: 'LineChart',
+      relatedIds: ['roi', 'cagr', 'sip', 'compound-interest'],
+      addedAt: '2026-07-03T00:00:00.000Z',
+      popular: true,
+      isNew: true,
+    },
+    lazy(() => import('@/calculators/StockAverageCalculator')),
+    {
+      overview:
+        'Stock Average Calculator finds your weighted average buy price across multiple purchases of the same stock.',
+      usageSteps: [
+        'Enter shares and price per share for each purchase',
+        'Add more purchases if needed',
+        'View average buy price and total investment instantly',
+      ],
+      advantages: [
+        'Track average cost after averaging down',
+        'Add unlimited purchases in one view',
+        'See total shares and investment at a glance',
+      ],
+      commonMistakes: [
+        'Including lots with zero quantity in the average',
+        'Mixing prices from different stocks',
+        'Forgetting brokerage and taxes in cost basis',
+      ],
+      formula: {
+        title: 'Weighted Average Price',
+        description: 'Total cost divided by total shares across all purchases.',
+        formula: 'Average = Σ(Shares × Price) / Σ(Shares)',
+      },
+      faqs: padFaqs(
+        [{ question: 'What is stock average price?', answer: 'The weighted mean of all your buy prices, weighted by shares purchased.' }],
+        'Stock Average Calculator',
+      ),
+      examples: [
+        {
+          title: 'Two purchases',
+          inputs: [
+            { label: 'Purchase 1', value: '100 @ ₹250' },
+            { label: 'Purchase 2', value: '50 @ ₹200' },
+          ],
+          result: { label: 'Average Price', value: '₹233.33' },
+        },
+      ],
+    },
+  ),
 ]
 
-const genericDefinitions = genericConfigs.map(makeGenericEntry)
+const genericDefinitions = genericConfigs
+  .filter((config) => config.id !== 'stock-average')
+  .map(makeGenericEntry)
 
-export const calculatorRegistry: CalculatorDefinition[] = [...customDefinitions, ...genericDefinitions]
+/** Additive keyword boost for Vaddi discovery — does not change titles, descriptions, or routes */
+function withVaddiKeywords<T extends { id: string; keywords: string[] }>(entry: T): T {
+  if (!supportsVaddi(entry.id)) return entry
+  const extras = [
+    'vaddi calculator',
+    'rupee interest',
+    '₹ interest',
+    ...RUPEE_INTEREST_KEYWORDS.slice(0, 4),
+  ]
+  const seen = new Set(entry.keywords.map((k) => k.toLowerCase()))
+  const merged = [...entry.keywords]
+  for (const k of extras) {
+    if (!seen.has(k.toLowerCase())) {
+      merged.push(k)
+      seen.add(k.toLowerCase())
+    }
+  }
+  return { ...entry, keywords: merged }
+}
+
+export const calculatorRegistry: CalculatorDefinition[] = [
+  ...customDefinitions,
+  ...genericDefinitions,
+].map(withVaddiKeywords)
 
 export const calculators: CalculatorMeta[] = calculatorRegistry.map(
   ({ component: _c, content: _co, faqs: _f, formula: _fo, example: _e, ...meta }) => meta,
@@ -131,8 +221,14 @@ export function getCalculatorById(id: string) {
   return calculators.find((c) => c.id === id)
 }
 
+export function calculatorBelongsToCategory(calc: CalculatorMeta, category: string): boolean {
+  // Collection category: Vaddi-eligible tools stay in Finance for SEO, but also list here
+  if (category === 'rupee-interest') return supportsVaddi(calc.id)
+  return calc.category === category
+}
+
 export function getCalculatorsByCategory(category: string) {
-  return calculators.filter((c) => c.category === category)
+  return calculators.filter((c) => calculatorBelongsToCategory(c, category))
 }
 
 export function getRelatedCalculators(meta: CalculatorMeta, limit = 6): CalculatorMeta[] {
@@ -154,7 +250,7 @@ export function getTrending(): CalculatorMeta[] {
 
 export function searchCalculators(query: string, category?: string): CalculatorMeta[] {
   const q = query.trim().toLowerCase()
-  let pool = category ? calculators.filter((c) => c.category === category) : calculators
+  let pool = category ? calculators.filter((c) => calculatorBelongsToCategory(c, category)) : calculators
   if (!q) return pool
   return pool.filter(
     (c) =>
