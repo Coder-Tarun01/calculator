@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, CATEGORY_LABELS } from '@/constants'
+import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, CATEGORY_LABELS, PORTFOLIO_URL } from '@/constants'
 import type { FAQItem, CalculatorMeta, CalculatorContent } from '@/types'
 
 export const SEO_DEFAULTS = {
@@ -97,7 +97,12 @@ export function buildOrganizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.svg`,
     description: SITE_DESCRIPTION,
-    sameAs: [] as string[],
+    sameAs: [PORTFOLIO_URL],
+    founder: {
+      '@type': 'Person',
+      name: 'Tarun Inti',
+      url: PORTFOLIO_URL,
+    },
   }
 }
 
@@ -150,7 +155,16 @@ export function buildWebApplicationSchema(name: string, description: string, pat
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    author: { '@type': 'Organization', name: SITE_NAME },
+    author: {
+      '@type': 'Person',
+      name: 'Tarun Inti',
+      url: PORTFOLIO_URL,
+    },
+    creator: {
+      '@type': 'Person',
+      name: 'Tarun Inti',
+      url: PORTFOLIO_URL,
+    },
   }
 }
 

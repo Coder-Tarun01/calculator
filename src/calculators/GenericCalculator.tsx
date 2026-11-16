@@ -162,6 +162,24 @@ export default function GenericCalculator() {
     resetVaddi()
   }, [config, resetVaddi])
 
+  const inputStrings = useMemo(
+    () => Object.fromEntries(Object.entries(inputs).map(([k, v]) => [k, String(v)])),
+    [inputs],
+  )
+  const resultStrings = useMemo(
+    () => Object.fromEntries((computed?.results ?? []).map((r) => [r.label, r.value])),
+    [computed],
+  )
+
+  useTrackCalculator(
+    config?.id ?? '',
+    config?.name ?? '',
+    config?.slug ?? '',
+    inputStrings,
+    resultStrings,
+    !!computed?.results.length && !!config,
+  )
+
   if (!config) return <Navigate to="/" replace />
 
   const meta: CalculatorMeta = config
@@ -211,22 +229,6 @@ export default function GenericCalculator() {
       ),
       config.id,
     )
-
-  const inputStrings = Object.fromEntries(
-    Object.entries(inputs).map(([k, v]) => [k, String(v)]),
-  )
-  const resultStrings = Object.fromEntries(
-    (computed?.results ?? []).map((r) => [r.label, r.value]),
-  )
-
-  useTrackCalculator(
-    config.id,
-    config.name,
-    config.slug,
-    inputStrings,
-    resultStrings,
-    !!computed?.results.length,
-  )
 
   return (
     <CalculatorLayout

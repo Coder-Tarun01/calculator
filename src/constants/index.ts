@@ -6,6 +6,9 @@ export const SITE_TAGLINE = 'Calculate Anything. Fast. Accurate. Free.'
 export const SITE_DESCRIPTION =
   'CalcStudio — premium online calculator studio with 50+ free finance, health, tax, math, and business tools. Instant results, beautiful charts, and zero ads.'
 
+export const PORTFOLIO_URL = 'https://taruninti.in/'
+export const WEB_DEV_SERVICE_URL = 'https://taruninti.in/services/web-development-kakinada/'
+
 export const STORAGE_KEYS = {
   theme: 'calcstudio-theme',
   favorites: 'calcstudio-favorites',

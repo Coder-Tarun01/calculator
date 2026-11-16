@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Calculator, ArrowUp } from 'lucide-react'
 import { categories } from '@/data/categories'
 import { calculators } from '@/data/calculators'
-import { SITE_NAME, SITE_TAGLINE } from '@/constants'
+import { SITE_NAME, SITE_TAGLINE, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
 
 export function Footer() {
   const popular = calculators.filter((c) => c.popular).slice(0, 6)
@@ -21,8 +21,31 @@ export function Footer() {
               </div>
               <span className="font-bold text-lg">{SITE_NAME}</span>
             </Link>
-            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
               {SITE_TAGLINE} Premium calculators with instant results, charts, and zero ads.
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Designed &amp; engineered by{' '}
+              <a
+                href={PORTFOLIO_URL}
+                target="_blank"
+                rel="noopener"
+                title="Tarun Inti — Full-Stack Developer & Designer Portfolio"
+                className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                Tarun Inti
+              </a>
+              , providing professional{' '}
+              <a
+                href={WEB_DEV_SERVICE_URL}
+                target="_blank"
+                rel="noopener"
+                title="Professional Web Development Services in Kakinada"
+                className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                web development services in Kakinada
+              </a>{' '}
+              and custom web applications.
             </p>
           </div>
 
@@ -59,8 +82,30 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-sm mb-4">Company</h3>
+            <h3 className="font-semibold text-sm mb-4">Engineering &amp; Company</h3>
             <ul className="space-y-2">
+              <li>
+                <a
+                  href={PORTFOLIO_URL}
+                  target="_blank"
+                  rel="noopener"
+                  title="Tarun Inti Portfolio — Full Stack Developer & UI/UX Designer"
+                  className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center gap-1 font-medium"
+                >
+                  Tarun Inti Portfolio ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href={WEB_DEV_SERVICE_URL}
+                  target="_blank"
+                  rel="noopener"
+                  title="Custom Web Development Services in Kakinada by Tarun Inti"
+                  className="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center gap-1 font-medium"
+                >
+                  Web Development (Kakinada) ↗
+                </a>
+              </li>
               {[
                 { label: 'About', path: '/about' },
                 { label: 'Contact', path: '/contact' },
@@ -83,7 +128,27 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+            © {new Date().getFullYear()} {SITE_NAME}. Engineered by{' '}
+            <a
+              href={PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener"
+              title="Tarun Inti Portfolio"
+              className="text-slate-700 dark:text-slate-300 font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >
+              Tarun Inti
+            </a>
+            {' '}— professional{' '}
+            <a
+              href={WEB_DEV_SERVICE_URL}
+              target="_blank"
+              rel="noopener"
+              title="Professional Web Developer in Kakinada"
+              className="text-slate-700 dark:text-slate-300 font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >
+              web developer in Kakinada
+            </a>
+            .
           </p>
           <div className="flex items-center gap-3">
             <p className="text-xs text-slate-400">Built for speed, accuracy, and accessibility.</p>

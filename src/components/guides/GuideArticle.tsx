@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import type { Guide } from '@/data/guides/types'
 import { getGuideCategoryPath } from '@/data/guides/registry'
 import { getCategoryById } from '@/data/categories'
-import { CATEGORY_LABELS } from '@/constants'
+import { CATEGORY_LABELS, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
 
 function Prose({ text }: { text: string }) {
   return (
@@ -162,6 +162,51 @@ export function GuideArticle({ guide }: { guide: Guide }) {
           Open {guide.calculatorName}
           <ArrowRight className="w-4 h-4" />
         </Link>
+      </section>
+
+      <section
+        className="card p-6 border-blue-100 dark:border-blue-900/40 bg-gradient-to-r from-blue-50/40 via-white to-indigo-50/30 dark:from-blue-950/20 dark:via-slate-900 dark:to-indigo-950/20"
+        aria-labelledby="guide-author-heading"
+      >
+        <h2 id="guide-author-heading" className="text-lg font-semibold mb-2">
+          About the Author &amp; Engineering Services
+        </h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+          This comprehensive guide and the underlying {guide.calculatorName} are authored and maintained by{' '}
+          <a
+            href={PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener"
+            title="Tarun Inti Portfolio — Full Stack Developer & UI/UX Designer"
+            className="font-medium text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+          >
+            Tarun Inti
+          </a>
+          , a full-stack engineer building fast, accessible web products.
+        </p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Need custom computational calculators, dashboards, or high-performance websites for your enterprise? Discover{' '}
+          <a
+            href={WEB_DEV_SERVICE_URL}
+            target="_blank"
+            rel="noopener"
+            title="Custom Web Development Services in Kakinada by Tarun Inti"
+            className="font-medium text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+          >
+            custom web and application development services in Kakinada
+          </a>{' '}
+          or inspect full-stack case studies on the{' '}
+          <a
+            href={PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener"
+            title="Tarun Inti Portfolio"
+            className="font-medium text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+          >
+            Tarun Inti portfolio
+          </a>
+          .
+        </p>
       </section>
 
       <nav className="card p-6 text-sm" aria-label="Guide navigation">

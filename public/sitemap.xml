@@ -9,7 +9,6 @@
   <url><loc>https://calcstudio.taruninti.in/privacy</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://calcstudio.taruninti.in/terms</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://calcstudio.taruninti.in/finance</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://calcstudio.taruninti.in/rupee-interest</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/health</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://calcstudio.taruninti.in/business</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://calcstudio.taruninti.in/tax</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -24,6 +23,7 @@
   <url><loc>https://calcstudio.taruninti.in/salary-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/percentage-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/age-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://calcstudio.taruninti.in/stock-average-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/loan-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/home-loan-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/personal-loan-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -41,7 +41,6 @@
   <url><loc>https://calcstudio.taruninti.in/cagr-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/emergency-fund-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/step-up-sip-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://calcstudio.taruninti.in/stock-average-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/bmr-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/calorie-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/body-fat-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -70,13 +69,13 @@
   <url><loc>https://calcstudio.taruninti.in/date-difference-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/time-duration-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/how-to-calculate-emi-in-india</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://calcstudio.taruninti.in/guides/vaddi-rupee-interest-calculator-guide</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/sip-investment-guide-for-beginners</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/gst-calculation-explained-with-examples</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/bmi-chart-healthy-weight-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/salary-breakdown-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/percentage-calculation-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/how-age-calculation-works</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://calcstudio.taruninti.in/guides/stock-average-price-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/loan-emi-calculation-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/home-loan-emi-complete-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/personal-loan-emi-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -94,7 +93,6 @@
   <url><loc>https://calcstudio.taruninti.in/guides/cagr-calculation-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/emergency-fund-planning-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/step-up-sip-investment-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://calcstudio.taruninti.in/guides/stock-average-price-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/bmr-calculation-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/daily-calorie-needs-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/body-fat-percentage-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -122,4 +120,5 @@
   <url><loc>https://calcstudio.taruninti.in/guides/marks-to-percentage-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/date-difference-calculation-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://calcstudio.taruninti.in/guides/time-duration-calculation-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://calcstudio.taruninti.in/guides/vaddi-rupee-interest-calculator-guide</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
 </urlset>

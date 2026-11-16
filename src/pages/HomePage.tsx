@@ -8,7 +8,7 @@ import { SEOHead } from '@/components/SEOHead'
 import { FAQSection } from '@/components/RichContentSections'
 import { calculators, getCalculatorById, getRecentlyAdded, getTrending, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
-import { CATEGORY_COLORS, SITE_NAME } from '@/constants'
+import { CATEGORY_COLORS, SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
 import { useRecent, useUsage } from '@/contexts/AppContext'
 import { HOME_FAQS, STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { HistoryPanel } from '@/components/HistoryPanel'
@@ -198,6 +198,63 @@ export function HomePage() {
                 <p className="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Engineering & Custom Solutions Callout */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="card p-8 border-blue-100 dark:border-blue-900/50 bg-gradient-to-r from-blue-50/60 via-white to-indigo-50/50 dark:from-blue-950/20 dark:via-slate-900 dark:to-indigo-950/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-bold mb-2 text-slate-900 dark:text-white">
+              Looking for Custom Web Applications or Computational Tools?
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-2">
+              CalcStudio is engineered by Tarun Inti, a professional{' '}
+              <a
+                href={WEB_DEV_SERVICE_URL}
+                target="_blank"
+                rel="noopener"
+                title="Professional Web Development Services in Kakinada"
+                className="text-blue-600 dark:text-blue-400 font-semibold underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+              >
+                web developer in Kakinada
+              </a>
+              . Whether you need bespoke financial calculators, SaaS dashboards, or high-performance company websites, get in touch for custom engineering.
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Explore past commercial projects and design systems on the{' '}
+              <a
+                href={PORTFOLIO_URL}
+                target="_blank"
+                rel="noopener"
+                title="Tarun Inti Portfolio"
+                className="text-blue-600 dark:text-blue-400 font-medium underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+              >
+                Tarun Inti portfolio
+              </a>
+              .
+            </p>
+          </div>
+          <div className="shrink-0 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <a
+              href={WEB_DEV_SERVICE_URL}
+              target="_blank"
+              rel="noopener"
+              title="Custom Web Development Services in Kakinada"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors text-center"
+            >
+              Web Services (Kakinada) →
+            </a>
+            <a
+              href={PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener"
+              title="Tarun Inti Portfolio"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-center"
+            >
+              View Portfolio ↗
+            </a>
           </div>
         </div>
       </section>

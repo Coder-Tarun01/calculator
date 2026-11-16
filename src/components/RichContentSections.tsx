@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import type { CalculatorContent, FAQItem, FormulaSection, WorkedExample } from '@/types'
 import { getRelatedCalculators } from '@/data/calculators'
 import type { CalculatorMeta } from '@/types'
+import { PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
 
 function ProseBlock({ text }: { text: string }) {
   const paragraphs = text.split(/\n\n+/).filter(Boolean)
@@ -416,6 +417,46 @@ export function LastUpdatedSection({ date }: { date: string }) {
   )
 }
 
+export function EngineeringCreditSection({ calculatorName }: { calculatorName?: string }) {
+  const toolName = calculatorName ?? 'this calculator'
+  return (
+    <section
+      className="card p-6 border-blue-100 dark:border-blue-900/40 bg-gradient-to-r from-blue-50/40 via-white to-indigo-50/30 dark:from-blue-950/20 dark:via-slate-900 dark:to-indigo-950/20 no-print"
+      aria-labelledby="custom-tool-heading"
+    >
+      <h2 id="custom-tool-heading" className="text-lg font-semibold mb-2 text-slate-900 dark:text-white">
+        Need a Custom Calculator or Business Web Application?
+      </h2>
+      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+        CalcStudio provides rapid, client-side computations designed for accessibility and accuracy across tools like {toolName}. If your organization or business requires customized interactive software, financial portals, or modern web applications, partner with a professional{' '}
+        <a
+          href={WEB_DEV_SERVICE_URL}
+          target="_blank"
+          rel="noopener"
+          title="Professional Web Development Services in Kakinada by Tarun Inti"
+          className="font-medium text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+        >
+          web developer in Kakinada
+        </a>{' '}
+        specializing in scalable frontend and full-stack solutions.
+      </p>
+      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        To view featured engineering projects, UI/UX designs, and technical case studies, explore the{' '}
+        <a
+          href={PORTFOLIO_URL}
+          target="_blank"
+          rel="noopener"
+          title="Tarun Inti Portfolio — Full Stack Developer & UI/UX Designer"
+          className="font-medium text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+        >
+          Tarun Inti portfolio
+        </a>
+        .
+      </p>
+    </section>
+  )
+}
+
 export function RichContentSections({
   content,
   lastUpdated,
@@ -455,6 +496,7 @@ export function RichContentSections({
       {content.conclusion && (
         <ConclusionSection text={content.conclusion} title={`Final Thoughts on the ${name}`} />
       )}
+      <EngineeringCreditSection calculatorName={name} />
       {calculatorMeta && <RelatedContentSection meta={calculatorMeta} />}
       {lastUpdated && <LastUpdatedSection date={lastUpdated} />}
     </>

@@ -1,6 +1,6 @@
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
-import { SITE_NAME } from '@/constants'
+import { SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { Link } from 'react-router-dom'
 
@@ -34,6 +34,40 @@ export function AboutPage() {
             To become the most trusted calculator platform worldwide by delivering exceptional user experience,
             lightning-fast performance, and production-quality tools that work beautifully on every device.
           </p>
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white pt-4">Engineering &amp; Creator</h2>
+          <p>
+            CalcStudio was created and architected by{' '}
+            <a
+              href={PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener"
+              title="Tarun Inti Portfolio — Full Stack Developer & UI/UX Designer"
+              className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+            >
+              Tarun Inti
+            </a>
+            , an independent full-stack developer and software engineer. If you require specialized computational tools, dashboard architecture, or high-converting{' '}
+            <a
+              href={WEB_DEV_SERVICE_URL}
+              target="_blank"
+              rel="noopener"
+              title="Professional Web Development Services in Kakinada"
+              className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+            >
+              web development services in Kakinada
+            </a>
+            , visit the{' '}
+            <a
+              href={PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener"
+              title="Tarun Inti Portfolio"
+              className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+            >
+              Tarun Inti portfolio
+            </a>{' '}
+            to learn more about past client projects and engineering capabilities.
+          </p>
         </div>
       </div>
     </>
@@ -60,6 +94,29 @@ export function ContactPage() {
           <a href="mailto:hello@taruninti.in" className="text-lg font-medium text-blue-600 dark:text-blue-400 hover:underline">
             hello@taruninti.in
           </a>
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Interested in building custom software, web tools, or enterprise platforms? Connect with{' '}
+            <a
+              href={PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener"
+              title="Tarun Inti Portfolio"
+              className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+            >
+              Tarun Inti
+            </a>{' '}
+            or explore professional{' '}
+            <a
+              href={WEB_DEV_SERVICE_URL}
+              target="_blank"
+              rel="noopener"
+              title="Web Development Services in Kakinada"
+              className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+            >
+              web development services in Kakinada
+            </a>
+            .
+          </div>
         </div>
       </div>
     </>

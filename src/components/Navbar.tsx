@@ -1,12 +1,12 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState } from 'react'
-import { Menu, X, Calculator } from 'lucide-react'
+import { Menu, X, Calculator, ExternalLink } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SearchBar } from './SearchBar'
 import { ThemeToggle } from './ThemeToggle'
 import { KeyboardShortcuts } from './KeyboardShortcuts'
 import { categories } from '@/data/categories'
-import { SITE_NAME } from '@/constants'
+import { SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -58,6 +58,16 @@ export function Navbar() {
             >
               All
             </Link>
+            <a
+              href={PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener"
+              title="Tarun Inti Portfolio — Full Stack Developer & UI/UX Designer"
+              className="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>Portfolio</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+            </a>
           </div>
 
           <div className="flex items-center gap-2">
@@ -131,6 +141,26 @@ export function Navbar() {
                 >
                   All Calculators
                 </Link>
+                <a
+                  href={PORTFOLIO_URL}
+                  target="_blank"
+                  rel="noopener"
+                  title="Tarun Inti Portfolio — Full Stack Developer & UI/UX Designer"
+                  className="px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-blue-600 dark:text-blue-400"
+                >
+                  <span>Tarun Inti Portfolio</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <a
+                  href={WEB_DEV_SERVICE_URL}
+                  target="_blank"
+                  rel="noopener"
+                  title="Professional Web Development in Kakinada"
+                  className="px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-slate-600 dark:text-slate-300"
+                >
+                  <span>Web Services (Kakinada)</span>
+                  <ExternalLink className="w-4 h-4 opacity-70" />
+                </a>
                 <div className="pt-2 sm:hidden">
                   <ThemeToggle />
                 </div>
