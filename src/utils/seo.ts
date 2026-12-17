@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, CATEGORY_LABELS, PORTFOLIO_URL } from '@/constants'
+import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, CATEGORY_LABELS, PORTFOLIO_URL, NETWORK_WEBSITES } from '@/constants'
 import type { FAQItem, CalculatorMeta, CalculatorContent } from '@/types'
 
 export const SEO_DEFAULTS = {
@@ -97,7 +97,7 @@ export function buildOrganizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.svg`,
     description: SITE_DESCRIPTION,
-    sameAs: [PORTFOLIO_URL],
+    sameAs: NETWORK_WEBSITES.map((site) => site.url),
     founder: {
       '@type': 'Person',
       name: 'Tarun Inti',

@@ -1,6 +1,6 @@
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
-import { SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
+import { SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL, NETWORK_WEBSITES } from '@/constants'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { Link } from 'react-router-dom'
 
@@ -68,6 +68,26 @@ export function AboutPage() {
             </a>{' '}
             to learn more about past client projects and engineering capabilities.
           </p>
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white pt-4">Our Websites &amp; Local Services</h2>
+          <p>
+            Beyond {SITE_NAME}, explore our official digital properties and local home appliance repair services in Kakinada:
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm">
+            {NETWORK_WEBSITES.map((site) => (
+              <li key={site.url}>
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener"
+                  title={site.title}
+                  className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+                >
+                  {site.name}
+                </a>{' '}
+                — {site.description}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </>
@@ -116,6 +136,26 @@ export function ContactPage() {
               web development services in Kakinada
             </a>
             .
+          </div>
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              Our Websites &amp; Kakinada Services
+            </p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {NETWORK_WEBSITES.map((site) => (
+                <li key={site.url}>
+                  <a
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener"
+                    title={site.title}
+                    className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+                  >
+                    {site.name} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

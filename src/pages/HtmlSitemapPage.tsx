@@ -5,7 +5,7 @@ import { calculators, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { guides } from '@/data/guides/registry'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
-import { SITE_NAME } from '@/constants'
+import { SITE_NAME, NETWORK_WEBSITES } from '@/constants'
 
 export function HtmlSitemapPage() {
   const byCategory = categories.map((cat) => ({
@@ -50,6 +50,26 @@ export function HtmlSitemapPage() {
                 <Link to={p.path} className="text-blue-600 dark:text-blue-400 hover:underline">
                   {p.label}
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-lg font-semibold mb-3">Our Websites &amp; Kakinada Services</h2>
+          <ul className="space-y-1 text-sm">
+            {NETWORK_WEBSITES.map((site) => (
+              <li key={site.url}>
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener"
+                  title={site.title}
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  {site.name} ↗
+                </a>
+                <span className="text-slate-400 ml-2">— {site.description}</span>
               </li>
             ))}
           </ul>

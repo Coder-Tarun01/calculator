@@ -9,6 +9,40 @@ export const SITE_DESCRIPTION =
 export const PORTFOLIO_URL = 'https://taruninti.in/'
 export const WEB_DEV_SERVICE_URL = 'https://taruninti.in/services/web-development-kakinada/'
 
+export interface NetworkWebsite {
+  name: string
+  url: string
+  title: string
+  description: string
+}
+
+export const NETWORK_WEBSITES: NetworkWebsite[] = [
+  {
+    name: 'Tarun Inti',
+    url: 'https://taruninti.in/',
+    title: 'Tarun Inti — Full-Stack Developer & Designer Portfolio',
+    description: 'Official portfolio and custom web engineering services',
+  },
+  {
+    name: 'Washing Machine Repair in Kakinada',
+    url: 'https://washingmachinerepairinkakinada.taruninti.in/',
+    title: 'Washing Machine Repair Service in Kakinada',
+    description: 'Doorstep washing machine repair & service in Kakinada',
+  },
+  {
+    name: 'Fridge Repair in Kakinada',
+    url: 'https://fridgerepairinkakinada.taruninti.in/',
+    title: 'Fridge & Refrigerator Repair Service in Kakinada',
+    description: 'Fast refrigerator and fridge repair in Kakinada',
+  },
+  {
+    name: 'AC Repair in Kakinada',
+    url: 'https://acrepairkakinada.taruninti.in/',
+    title: 'AC Repair & Service in Kakinada',
+    description: 'Expert split and window AC repair in Kakinada',
+  },
+]
+
 export const STORAGE_KEYS = {
   theme: 'calcstudio-theme',
   favorites: 'calcstudio-favorites',

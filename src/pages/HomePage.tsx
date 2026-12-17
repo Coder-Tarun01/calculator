@@ -8,7 +8,7 @@ import { SEOHead } from '@/components/SEOHead'
 import { FAQSection } from '@/components/RichContentSections'
 import { calculators, getCalculatorById, getRecentlyAdded, getTrending, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
-import { CATEGORY_COLORS, SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
+import { CATEGORY_COLORS, SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL, NETWORK_WEBSITES } from '@/constants'
 import { useRecent, useUsage } from '@/contexts/AppContext'
 import { HOME_FAQS, STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { HistoryPanel } from '@/components/HistoryPanel'
@@ -256,6 +256,22 @@ export function HomePage() {
               View Portfolio ↗
             </a>
           </div>
+        </div>
+
+        <div className="mt-4 px-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+          <span className="font-medium text-slate-600 dark:text-slate-300">Our Websites:</span>
+          {NETWORK_WEBSITES.map((site) => (
+            <a
+              key={site.url}
+              href={site.url}
+              target="_blank"
+              rel="noopener"
+              title={site.title}
+              className="hover:text-blue-600 dark:hover:text-blue-400 underline underline-offset-2 transition-colors"
+            >
+              {site.name}
+            </a>
+          ))}
         </div>
       </section>
 

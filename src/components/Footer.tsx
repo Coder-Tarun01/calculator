@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Calculator, ArrowUp } from 'lucide-react'
 import { categories } from '@/data/categories'
 import { calculators } from '@/data/calculators'
-import { SITE_NAME, SITE_TAGLINE, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
+import { SITE_NAME, SITE_TAGLINE, PORTFOLIO_URL, WEB_DEV_SERVICE_URL, NETWORK_WEBSITES } from '@/constants'
 
 export function Footer() {
   const popular = calculators.filter((c) => c.popular).slice(0, 6)
@@ -126,7 +126,30 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Our Websites &amp; Kakinada Services
+            </span>
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {NETWORK_WEBSITES.map((site) => (
+                <li key={site.url}>
+                  <a
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener"
+                    title={site.title}
+                    className="text-xs text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  >
+                    {site.name} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-slate-500">
             © {new Date().getFullYear()} {SITE_NAME}. Engineered by{' '}
             <a
