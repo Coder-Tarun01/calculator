@@ -37,7 +37,7 @@ export const NETWORK_WEBSITES: NetworkWebsite[] = [
   },
   {
     name: 'AC Repair in Kakinada',
-    url: 'https://acrepairkakinada.taruninti.in/',
+    url: 'https://acrepairinkakinada.taruninti.in/',
     title: 'AC Repair & Service in Kakinada',
     description: 'Expert split and window AC repair in Kakinada',
   },
