@@ -1,10 +1,12 @@
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { SEOHead } from '@/components/SEOHead'
-import { SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL, NETWORK_WEBSITES } from '@/constants'
+import { SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
+import { useAdmin } from '@/contexts/AdminContext'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { Link } from 'react-router-dom'
 
 export function AboutPage() {
+  const { networkWebsites } = useAdmin()
   return (
     <>
       <SEOHead
@@ -73,7 +75,7 @@ export function AboutPage() {
             Beyond {SITE_NAME}, explore our official digital properties and local home appliance repair services in Kakinada:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm">
-            {NETWORK_WEBSITES.map((site) => (
+            {networkWebsites.map((site) => (
               <li key={site.url}>
                 <a
                   href={site.url}
@@ -95,6 +97,7 @@ export function AboutPage() {
 }
 
 export function ContactPage() {
+  const { networkWebsites } = useAdmin()
   return (
     <>
       <SEOHead
@@ -142,7 +145,7 @@ export function ContactPage() {
               Our Websites &amp; Kakinada Services
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {NETWORK_WEBSITES.map((site) => (
+              {networkWebsites.map((site) => (
                 <li key={site.url}>
                   <a
                     href={site.url}

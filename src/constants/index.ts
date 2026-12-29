@@ -51,6 +51,9 @@ export const STORAGE_KEYS = {
   usage: 'calcstudio-usage',
   searchHistory: 'calcstudio-search-history',
   feedback: 'calcstudio-feedback',
+  adminConfig: 'calcstudio-admin-config',
+  adminPasswordHash: 'calcstudio-admin-pw-hash',
+  adminSession: 'calcstudio-admin-session',
 } as const
 
 export const CATEGORY_LABELS: Record<CalculatorCategory, string> = {

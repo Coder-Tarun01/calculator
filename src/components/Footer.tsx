@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom'
 import { Calculator, ArrowUp } from 'lucide-react'
 import { categories } from '@/data/categories'
 import { calculators } from '@/data/calculators'
-import { SITE_NAME, SITE_TAGLINE, PORTFOLIO_URL, WEB_DEV_SERVICE_URL, NETWORK_WEBSITES } from '@/constants'
+import { SITE_NAME, SITE_TAGLINE, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
+import { useAdmin } from '@/contexts/AdminContext'
 
 export function Footer() {
-  const popular = calculators.filter((c) => c.popular).slice(0, 6)
+  const { networkWebsites, applyCalculatorOverrides } = useAdmin()
+  const popular = applyCalculatorOverrides(calculators).filter((c) => c.popular).slice(0, 6)
   const scrollToTop = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
   }
@@ -112,6 +114,7 @@ export function Footer() {
                 { label: 'Sitemap', path: '/sitemap' },
                 { label: 'Privacy Policy', path: '/privacy' },
                 { label: 'Terms of Service', path: '/terms' },
+                { label: 'Admin', path: '/admin' },
               ].map((link) => (
                 <li key={link.path}>
                   <Link
@@ -132,7 +135,7 @@ export function Footer() {
               Our Websites &amp; Kakinada Services
             </span>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              {NETWORK_WEBSITES.map((site) => (
+              {networkWebsites.map((site) => (
                 <li key={site.url}>
                   <a
                     href={site.url}

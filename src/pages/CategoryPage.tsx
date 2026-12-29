@@ -14,6 +14,7 @@ import { getCalculatorsByCategory, getRecentlyAdded, calculatorBelongsToCategory
 import { CATEGORY_SEO, getCategorySeoTitle, getCategoryKeywords } from '@/data/seo-meta'
 import { padFaqs } from '@/data/content-helpers'
 import { CATEGORY_LABELS } from '@/constants'
+import { useAdmin } from '@/contexts/AdminContext'
 import { truncateDescription } from '@/utils/seo'
 
 function Prose({ text }: { text: string }) {
@@ -32,10 +33,11 @@ export function CategoryPage() {
   const { pathname } = useLocation()
   const categorySlug = pathname.replace(/^\//, '')
   const cat = getCategoryBySlug(categorySlug)
+  const { applyCalculatorOverrides } = useAdmin()
 
   if (!cat) return <Navigate to="/" replace />
 
-  const calcs = getCalculatorsByCategory(cat.id)
+  const calcs = applyCalculatorOverrides(getCalculatorsByCategory(cat.id))
   const seo = CATEGORY_SEO[cat.id]
   const popular = calcs.filter((c) => c.popular).slice(0, 6)
   const recent = getRecentlyAdded(20).filter((c) => calculatorBelongsToCategory(c, cat.id)).slice(0, 4)

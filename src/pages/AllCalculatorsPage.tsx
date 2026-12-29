@@ -7,12 +7,15 @@ import { SearchBar } from '@/components/SearchBar'
 import { calculators, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { CATEGORY_LABELS } from '@/constants'
+import { useAdmin } from '@/contexts/AdminContext'
 import type { CalculatorCategory } from '@/types'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
 
 export function AllCalculatorsPage() {
   const [filter, setFilter] = useState<CalculatorCategory | 'all'>('all')
-  const filtered = filter === 'all' ? calculators : getCalculatorsByCategory(filter)
+  const { applyCalculatorOverrides } = useAdmin()
+  const activeAll = applyCalculatorOverrides(calculators)
+  const filtered = filter === 'all' ? activeAll : applyCalculatorOverrides(getCalculatorsByCategory(filter))
 
   return (
     <>
@@ -30,7 +33,7 @@ export function AllCalculatorsPage() {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">All Calculators</h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 mb-8">
-            {calculators.length} free calculators across {categories.length} categories
+            {activeAll.length} free calculators across {categories.length} categories
           </p>
         </motion.div>
 

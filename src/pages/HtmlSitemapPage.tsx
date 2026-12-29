@@ -5,9 +5,11 @@ import { calculators, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
 import { guides } from '@/data/guides/registry'
 import { STATIC_PAGE_SEO } from '@/data/seo-meta'
-import { SITE_NAME, NETWORK_WEBSITES } from '@/constants'
+import { SITE_NAME } from '@/constants'
+import { useAdmin } from '@/contexts/AdminContext'
 
 export function HtmlSitemapPage() {
+  const { networkWebsites } = useAdmin()
   const byCategory = categories.map((cat) => ({
     ...cat,
     calcs: getCalculatorsByCategory(cat.id),
@@ -58,7 +60,7 @@ export function HtmlSitemapPage() {
         <section className="mb-10">
           <h2 className="text-lg font-semibold mb-3">Our Websites &amp; Kakinada Services</h2>
           <ul className="space-y-1 text-sm">
-            {NETWORK_WEBSITES.map((site) => (
+            {networkWebsites.map((site) => (
               <li key={site.url}>
                 <a
                   href={site.url}

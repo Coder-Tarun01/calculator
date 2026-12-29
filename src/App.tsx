@@ -11,6 +11,7 @@ import {
   SearchHistoryProvider,
   FeedbackProvider,
 } from '@/contexts/AppContext'
+import { AdminProvider } from '@/contexts/AdminContext'
 import { MainLayout } from '@/components/layouts/MainLayout'
 import { HomePage } from '@/pages/HomePage'
 import { CategoryPage } from '@/pages/CategoryPage'
@@ -26,6 +27,7 @@ import { analytics } from '@/services/analytics'
 
 const GuidesPage = lazy(() => import('@/pages/GuidesPage').then((m) => ({ default: m.GuidesPage })))
 const GuideRoutePage = lazy(() => import('@/pages/GuideRoutePage'))
+const AdminPage = lazy(() => import('@/pages/AdminPage').then((m) => ({ default: m.AdminPage })))
 
 function AnalyticsTracker() {
   const location = useLocation()
@@ -54,34 +56,37 @@ export function App() {
                 <SearchHistoryProvider>
                   <FeedbackProvider>
                     <ToastProvider>
-                      <BrowserRouter>
-                        <ErrorBoundary>
-                          <AnalyticsTracker />
-                          <ScrollToTopOnRouteChange />
-                          <Suspense fallback={<CalculatorPageSkeleton />}>
-                            <Routes>
-                              <Route element={<MainLayout />}>
-                                <Route index element={<HomePage />} />
-                                <Route path="all-calculators" element={<AllCalculatorsPage />} />
-                                <Route path="guides" element={<GuidesPage />} />
-                                <Route path="guides/:slug" element={<GuideRoutePage />} />
-                                <Route path="sitemap" element={<HtmlSitemapPage />} />
-                                <Route path="about" element={<AboutPage />} />
-                                <Route path="contact" element={<ContactPage />} />
-                                <Route path="privacy" element={<PrivacyPage />} />
-                                <Route path="terms" element={<TermsPage />} />
-                                {categories.map((cat) => (
-                                  <Route key={cat.slug} path={cat.slug} element={<CategoryPage />} />
-                                ))}
-                                {calculatorRegistry.map((calc) => (
-                                  <Route key={calc.slug} path={calc.slug} element={<CalculatorPage />} />
-                                ))}
-                                <Route path="*" element={<NotFoundPage />} />
-                              </Route>
-                            </Routes>
-                          </Suspense>
-                        </ErrorBoundary>
-                      </BrowserRouter>
+                      <AdminProvider>
+                        <BrowserRouter>
+                          <ErrorBoundary>
+                            <AnalyticsTracker />
+                            <ScrollToTopOnRouteChange />
+                            <Suspense fallback={<CalculatorPageSkeleton />}>
+                              <Routes>
+                                <Route element={<MainLayout />}>
+                                  <Route index element={<HomePage />} />
+                                  <Route path="all-calculators" element={<AllCalculatorsPage />} />
+                                  <Route path="guides" element={<GuidesPage />} />
+                                  <Route path="guides/:slug" element={<GuideRoutePage />} />
+                                  <Route path="sitemap" element={<HtmlSitemapPage />} />
+                                  <Route path="about" element={<AboutPage />} />
+                                  <Route path="contact" element={<ContactPage />} />
+                                  <Route path="privacy" element={<PrivacyPage />} />
+                                  <Route path="terms" element={<TermsPage />} />
+                                  <Route path="admin" element={<AdminPage />} />
+                                  {categories.map((cat) => (
+                                    <Route key={cat.slug} path={cat.slug} element={<CategoryPage />} />
+                                  ))}
+                                  {calculatorRegistry.map((calc) => (
+                                    <Route key={calc.slug} path={calc.slug} element={<CalculatorPage />} />
+                                  ))}
+                                  <Route path="*" element={<NotFoundPage />} />
+                                </Route>
+                              </Routes>
+                            </Suspense>
+                          </ErrorBoundary>
+                        </BrowserRouter>
+                      </AdminProvider>
                     </ToastProvider>
                   </FeedbackProvider>
                 </SearchHistoryProvider>

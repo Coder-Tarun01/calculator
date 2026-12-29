@@ -8,8 +8,9 @@ import { SEOHead } from '@/components/SEOHead'
 import { FAQSection } from '@/components/RichContentSections'
 import { calculators, getCalculatorById, getRecentlyAdded, getTrending, getCalculatorsByCategory } from '@/data/calculators'
 import { categories } from '@/data/categories'
-import { CATEGORY_COLORS, SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL, NETWORK_WEBSITES } from '@/constants'
+import { CATEGORY_COLORS, SITE_NAME, PORTFOLIO_URL, WEB_DEV_SERVICE_URL } from '@/constants'
 import { useRecent, useUsage } from '@/contexts/AppContext'
+import { useAdmin } from '@/contexts/AdminContext'
 import { HOME_FAQS, STATIC_PAGE_SEO } from '@/data/seo-meta'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { HistoryEmptyState } from '@/components/EmptyState'
@@ -25,11 +26,13 @@ const features = [
 export function HomePage() {
   const { recent } = useRecent()
   const { getMostUsed } = useUsage()
+  const { networkWebsites, applyCalculatorOverrides } = useAdmin()
+  const activeCalculators = applyCalculatorOverrides(calculators)
   const recentCalcs = recent.map((id) => getCalculatorById(id)).filter(Boolean)
-  const popular = calculators.filter((c) => c.popular).slice(0, 8)
-  const featured = calculators.filter((c) => c.featured)
-  const newest = getRecentlyAdded(8)
-  const trending = getTrending()
+  const popular = activeCalculators.filter((c) => c.popular).slice(0, 8)
+  const featured = activeCalculators.filter((c) => c.featured)
+  const newest = applyCalculatorOverrides(getRecentlyAdded(12)).slice(0, 8)
+  const trending = applyCalculatorOverrides(getTrending())
   const mostUsedIds = getMostUsed(8).map((u) => u.calculatorId)
   const mostUsed = mostUsedIds.map((id) => getCalculatorById(id)).filter(Boolean)
 
@@ -61,7 +64,7 @@ export function HomePage() {
               <span className="gradient-text">Fast. Accurate. Free.</span>
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-              {calculators.length}+ premium calculators for finance, health, tax, and more — including free Vaddi /
+              {activeCalculators.length}+ premium calculators for finance, health, tax, and more — including free Vaddi /
               rupee interest tools. Instant results with beautiful charts — no ads, no signup.
             </p>
             <div className="mb-10">
@@ -106,7 +109,7 @@ export function HomePage() {
                 name={cat.name}
                 description={cat.description}
                 slug={cat.slug}
-                count={getCalculatorsByCategory(cat.id).length}
+                count={applyCalculatorOverrides(getCalculatorsByCategory(cat.id)).length}
                 colorClass={CATEGORY_COLORS[cat.id]}
                 index={i}
               />
@@ -260,7 +263,7 @@ export function HomePage() {
 
         <div className="mt-4 px-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
           <span className="font-medium text-slate-600 dark:text-slate-300">Our Websites:</span>
-          {NETWORK_WEBSITES.map((site) => (
+          {networkWebsites.map((site) => (
             <a
               key={site.url}
               href={site.url}

@@ -7,6 +7,7 @@ interface FavoritesContextValue {
   favorites: string[]
   toggleFavorite: (calculatorId: string) => void
   isFavorite: (calculatorId: string) => boolean
+  clearFavorites: () => void
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null)
@@ -33,8 +34,10 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     [favorites],
   )
 
+  const clearFavorites = useCallback(() => setFavorites([]), [])
+
   return (
-    <FavoritesContext.Provider value={{ favorites, toggleFavorite, isFavorite }}>
+    <FavoritesContext.Provider value={{ favorites, toggleFavorite, isFavorite, clearFavorites }}>
       {children}
     </FavoritesContext.Provider>
   )
@@ -124,6 +127,7 @@ interface UsageContextValue {
   usage: UsageStats[]
   trackUsage: (calculatorId: string) => void
   getMostUsed: (limit?: number) => UsageStats[]
+  clearUsage: () => void
 }
 
 const UsageContext = createContext<UsageContextValue | null>(null)
@@ -156,8 +160,10 @@ export function UsageProvider({ children }: { children: React.ReactNode }) {
     [usage],
   )
 
+  const clearUsage = useCallback(() => setUsage([]), [])
+
   return (
-    <UsageContext.Provider value={{ usage, trackUsage, getMostUsed }}>
+    <UsageContext.Provider value={{ usage, trackUsage, getMostUsed, clearUsage }}>
       {children}
     </UsageContext.Provider>
   )
@@ -214,8 +220,11 @@ export function useSearchHistory() {
 }
 
 interface FeedbackContextValue {
+  feedback: FeedbackEntry[]
   submitFeedback: (calculatorId: string, helpful: boolean, comment?: string) => void
   getFeedbackFor: (calculatorId: string) => FeedbackEntry[]
+  deleteFeedback: (calculatorId: string, timestamp: number) => void
+  clearFeedback: () => void
 }
 
 const FeedbackContext = createContext<FeedbackContextValue | null>(null)
@@ -241,8 +250,14 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
     [feedback],
   )
 
+  const deleteFeedback = useCallback((calculatorId: string, timestamp: number) => {
+    setFeedback((prev) => prev.filter((f) => !(f.calculatorId === calculatorId && f.timestamp === timestamp)))
+  }, [])
+
+  const clearFeedback = useCallback(() => setFeedback([]), [])
+
   return (
-    <FeedbackContext.Provider value={{ submitFeedback, getFeedbackFor }}>
+    <FeedbackContext.Provider value={{ feedback, submitFeedback, getFeedbackFor, deleteFeedback, clearFeedback }}>
       {children}
     </FeedbackContext.Provider>
   )
