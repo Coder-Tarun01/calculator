@@ -35,7 +35,9 @@ const DEFAULT_ADMIN_CONFIG: AdminConfig = {
   },
 }
 
-const DEFAULT_ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'admin123'
+const ENV_ADMIN_PASSWORD = (import.meta.env.VITE_ADMIN_PASSWORD ?? '').trim()
+const ENV_ADMIN_PASSWORD_HASH = (import.meta.env.VITE_ADMIN_PASSWORD_HASH ?? '').trim().toLowerCase()
+const DEFAULT_ADMIN_PASSWORD = ENV_ADMIN_PASSWORD || 'admin123'
 
 /** Deterministic SHA-256 hex digest (pure JS so it works identically over HTTP and HTTPS). */
 function sha256Hex(input: string): string {
@@ -107,7 +109,9 @@ function sha256Hex(input: string): string {
 
 function getExpectedPasswordHash(): string {
   const custom = getStorageItem<string | null>(STORAGE_KEYS.adminPasswordHash, null)
-  return custom || sha256Hex(DEFAULT_ADMIN_PASSWORD)
+  if (custom) return custom
+  if (/^[a-f0-9]{64}$/.test(ENV_ADMIN_PASSWORD_HASH)) return ENV_ADMIN_PASSWORD_HASH
+  return sha256Hex(DEFAULT_ADMIN_PASSWORD)
 }
 
 interface AdminContextValue {
